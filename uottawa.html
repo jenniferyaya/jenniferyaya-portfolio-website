@@ -4,37 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>uOttawa — Jennifer Yaya Falanga</title>
-  <meta name="description" content="uOttawa TLSS: Motion design and multimedia for learners at scale — case study by Jennifer Yaya Falanga." />
-  <meta property="og:title" content="uOttawa — Jennifer Yaya Falanga" />
-  <meta property="og:description" content="Motion graphics, logo animation, and instructional video production for the University of Ottawa." />
-  <meta property="og:type" content="article" />
-  <link rel="icon" type="image/png" href="img/favicon.ico" />
+  <meta name="description" content="Selected work at the University of Ottawa spanning accessible digital learning, bilingual visual systems, motion design and production innovation." />
 
+  <link rel="preload" href="fonts/GT-Pressura-Mono-Text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/rwl3qku.css">
 
   <style>
-    /* ============================================================
-       Yaya Falanga — Portfolio 2026 Redesign
-       Case study template. Tokens verbatim from Aurafact (source of truth).
-       ============================================================ */
+    /* ══════════════════════════════════════════════
+       Yaya Falanga — Portfolio
+       PROJECT PAGE — CAN-SIMPLAN (built from template v1)
+       Order: header → hero image → title → intro →
+       metadata → sections / images → other projects
+       → footer. Components are marked with
+       ─── COMPONENT ─── comments in the markup; copy,
+       reorder or delete them per project.
+       ══════════════════════════════════════════════ */
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ─── Self-hosted fonts ────────────────────────────────── */
+    @font-face {
+      font-family: "GT Pressura Mono";
+      src: url("fonts/GT-Pressura-Mono-Text.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* ─── Design Tokens ────────────────────────────────────── */
     :root {
-      --ink:        #5A0600;
-      --ink-soft:   #CAA3A3;
-      --bg:         #F9F8F6;
-      --bone:       #F9F8F6;
-      --placeholder:#DBDBDB;
+      --bg:        #faf9f7;
+      --ink:       #121212;
+      --highlight: #CAA3A3;   /* Decorative only — fails WCAG as text on --bg */
+      --muted:     #806767;   /* AA-safe secondary text on --bg, 5.14:1 */
+      --bone:      #FEFEFE;
+      --placeholder:#ebebeb;
 
-      --font-display: "mr-eaves-modern", "Helvetica Neue", Arial, sans-serif;
-      --font-body:    "mr-eaves-sans", "Helvetica Neue", Arial, sans-serif;
+      --font-display: "area-extended", "Helvetica Neue", Arial, sans-serif;
+      --font-body:    "area-normal", "Helvetica Neue", Arial, sans-serif;
+      --font-mono:    "GT Pressura Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
       --margin: 80px;
       --gutter: 16px;
 
       --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Header — matches the homepage's condensed state */
+      --logo-sm: 1.75rem;
+      --logo-lh: 1.1;
+      --header-pad-sm: 1.5rem;
     }
 
     html { scroll-behavior: smooth; }
@@ -43,8 +61,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-body);
-      font-size: 1.1875rem;
-      line-height: 1.55;
+      font-size: 1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -60,259 +78,221 @@
       column-gap: var(--gutter);
       padding-inline: var(--margin);
     }
-    .span-content { grid-column: 2 / 12; }
+    .span-content { grid-column: 2 / 12; }   /* full content width   */
+    .span-read    { grid-column: 2 / 10; }   /* body text            */
+    .span-narrow  { grid-column: 2 / 8;  }   /* intro / short column */
 
     /* ─── Shared text styles ───────────────────────────────── */
     .eyebrow {
-      font-family: var(--font-body);
+      font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 700;
+      font-weight: 400;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-    .eyebrow--soft { color: var(--ink-soft); }
+    .eyebrow--soft { color: var(--muted); }
 
-    .text-link {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-      text-decoration-thickness: 1px;
-      transition: text-decoration-color var(--transition);
-    }
-    .text-link:hover { text-decoration-color: var(--ink-soft); }
+    hr.rule { border: none; border-top: 1px solid var(--highlight); }
 
-    hr.rule { border: none; border-top: 1px solid var(--ink-soft); }
-
-    /* ─── Navigation ───────────────────────────────────────── */
-    .nav {
-      position: sticky;
-      top: 0;
+    /* ─── Header (fixed, always condensed, no background) ──── */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
       z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid var(--ink);
-      align-items: center;
-      padding-block: 2rem;
+      background: transparent;
+      padding-block: var(--header-pad-sm);
     }
-    .nav__inner {
-      grid-column: 1 / 13;
+    .site-header__inner {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 2rem;
     }
-    .nav__logo {
+    .site-header__logo {
       font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-    .nav__links {
-      display: flex;
-      gap: 4.5rem;
-      font-weight: 700;
-      font-size: 1.0625rem;
-    }
-    .nav__links a { transition: color var(--transition); }
-    .nav__links a:hover { color: var(--ink-soft); }
-
-    /* ─── Hero ─────────────────────────────────────────────── */
-    .hero { padding-block: 5.5rem 0; }
-
-    .hero__eyebrow { display: block; margin-bottom: 1.1rem; }
-
-    .hero__title {
-      font-family: var(--font-display);
-      font-size: clamp(2.75rem, 5.5vw, 4.5rem);
       font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 2.25rem;
+      font-size: var(--logo-sm);
+      line-height: var(--logo-lh);
+      letter-spacing: 0.005em;
+      white-space: nowrap;
     }
-    .hero__title em { font-style: italic; }
+    .site-header__nav {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      transition: color var(--transition);
+    }
+    .site-header__nav:hover { color: var(--muted); }
+    .site-header__mlink { display: none; }
 
-    .hero__rule { grid-column: 2 / 12; }
-
-    .hero__tagline {
-      grid-column: 2 / 8;
-      margin-top: 2rem;
+    /* ─── Media (shared) ───────────────────────────────────── */
+    .media {
+      position: relative;
+      overflow: hidden;
+      background: var(--placeholder);
+    }
+    .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+    .media--wide     { aspect-ratio: 5 / 3; }
+    .media--portrait { aspect-ratio: 5 / 6; }
+    .media--embed    { aspect-ratio: 16 / 9; }   /* Figma / video embeds */
+    .media iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
-    .hero__cta {
-      grid-column: 2 / 12;
-      justify-self: start;
-      margin-top: 2rem;
+    .caption {
+      margin-top: 0.85rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* ─── HERO IMAGE ───────────────────────────────────────── */
+    .hero {
+      padding-top: calc(var(--header-pad-sm) * 2 + var(--logo-sm) * var(--logo-lh) + 2.5rem);
+    }
+
+    /* ─── TITLE ────────────────────────────────────────────── */
+    .title { padding-top: 3.5rem; }
+    .title__tags { display: block; margin-bottom: 0.5rem; }
+    .title__h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 3vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.005em;
+    }
+
+    /* ─── INTRO ────────────────────────────────────────────── */
+    .intro { padding-top: 1.5rem; }
+    .intro__tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+    .intro__body p + p { margin-top: 1.1rem; }
+
+    .btn {
       display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 1.25rem;
       border: 1px solid var(--ink);
-      padding: 0.85em 1.6em;
+      font-family: var(--font-mono);
       font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: background var(--transition), color var(--transition);
     }
-    .hero__cta:hover { background: var(--ink); color: var(--bone); }
+    .btn:hover { background: var(--ink); color: var(--bone); }
 
-    .hero__meta {
+    /* ─── METADATA ─────────────────────────────────────────── */
+    .meta { padding-top: 1.5rem; }
+    .meta__row {
       grid-column: 2 / 12;
-      margin-top: 4rem;
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(4, 1fr);   /* one column per item */
       column-gap: var(--gutter);
-      row-gap: 2rem;
     }
-    .hero__meta-item { grid-column: span 3; }
-    .meta-label {
-      display: block;
-      color: var(--ink-soft);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-    }
-    .meta-value { font-size: 1.0625rem; max-width: 36ch; }
+    .meta__label { display: block; margin-bottom: 0.4rem; font-size: 0.75rem; }
+    .meta__value { font-size: 0.9375rem; line-height: 1.5; padding-right: 1.5rem; }
 
-    /* ─── Figures ──────────────────────────────────────────── */
-    .cs-figure { padding-block: 4.5rem 0; }
-    .cs-figure figure,
-    .cs-figure .fig-inner { grid-column: 2 / 12; }
-    .cs-figure img,
-    .cs-figure video,
-    .cs-figure iframe {
-      width: 100%;
-      border: 1px solid var(--ink-soft);
-      background: var(--placeholder);
+    /* ─── SECTION (label + heading + body) ─────────────────── */
+    .section { padding-top: 5rem; }
+    .section__label { display: block; margin-bottom: 0.75rem; }
+    .section__heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 1.2vw, 2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
     }
-    .cs-figure figcaption {
-      margin-top: 0.8rem;
-      font-size: 0.9375rem;
-      color: var(--ink);
+    .section__body { font-size: 1.0925rem; }
+    .section__body p + p { margin-top: 1.3rem; }
+    .section__body strong { font-weight: 700; }
+    .space-after { margin-bottom: 2.25rem; }
+    .section__body + .section__heading { margin-top: 2.25rem; }  /* spacing between stacked decisions */
+
+    /* ─── QUOTE (persona / pull quote) ─────────────────────── */
+    .quote { margin-top: 2rem; }
+    .quote blockquote p {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+      line-height: 1.25;
+    }
+    .quote figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--muted);
     }
 
-    /* ─── Figure pairs (side by side) ──────────────────────── */
-    .cs-figure-pair { padding-block: 4.5rem 0; }
-    .cs-figure-pair .pair-inner {
+    /* ─── SOURCES ──────────────────────────────────────────── */
+    .sources { padding-top: 3rem; }
+    .sources__label { display: block; margin-bottom: 0.6rem; font-size: 0.75rem; }
+    .sources__list { list-style: none; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+    .sources__list li + li { margin-top: 0.25rem; }
+
+    /* ─── FULL-WIDTH IMAGE ─────────────────────────────────── */
+    .figure { padding-top: 7rem; }
+    .figure--tight { padding-top: 3.5rem; }
+
+    /* ─── IMAGE PAIR ───────────────────────────────────────── */
+    .pair {
       grid-column: 2 / 12;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: var(--gutter);
-    }
-    .cs-figure-pair img,
-    .cs-figure-pair video {
-      width: 100%;
-      border: 1px solid var(--ink-soft);
-      background: var(--placeholder);
-    }
-    .cs-figure-pair figcaption {
-      margin-top: 0.8rem;
-      font-size: 0.9375rem;
-      color: var(--ink);
-    }
-    .cs-figure-pair .fig-label {
-      display: block;
-      color: var(--ink-soft);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    .cs-figure-pair .fig-title {
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 1.0625rem;
-      margin-bottom: 0.4rem;
-      color: var(--ink);
+      column-gap: var(--gutter);
+      row-gap: 2.5rem;
     }
 
-    /* ─── Case study sections ──────────────────────────────── */
-    .cs-section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
-    .cs-section .wrap-text { grid-column: 2 / 12; max-width: 82ch; }
-
-    .cs-eyebrow {
-      display: block;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
+    /* ─── COMPARISON (Instinct / Reframe) ──────────────────── */
+    .compare {
+      grid-column: 2 / 12;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 3.5rem;
     }
+    .compare__cell { padding: 1.5rem 1.75rem 1.75rem; }
+    .compare__cell--before { border: 1px solid var(--ink); }
+    .compare__cell--after  { background: var(--ink); color: var(--bone); }
+    .compare__label { display: block; margin-bottom: 0.75rem; font-size: 0.75rem; }
+    .compare__cell--after .compare__label { color: var(--highlight); }
+    .compare__text { font-size: 1.125rem; line-height: 1.4; }
 
-    .cs-h2 {
-      font-family: var(--font-body);
-      font-size: 1.625rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 1.4rem;
+    /* ─── OTHER PROJECTS ───────────────────────────────────── */
+    .others { padding-block: 9rem 9rem; }
+    .others__label { grid-column: 1 / 13; text-align: center; margin-bottom: 3.5rem; }
+    .others__list {
+      grid-column: 1 / 13;
+      justify-self: center;
+      display: grid;
+      grid-template-columns: repeat(3, 13.25rem);
+      column-gap: var(--gutter);
+      list-style: none;
     }
-    .cs-h2 em { font-style: italic; }
+    .others__card .media { aspect-ratio: 3 / 4; margin-bottom: 1rem; }
+    .others__card .media img { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .others__card:hover .media img { transform: scale(1.035); }
+    .others__name { transition: color var(--transition); }
+    .others__card:hover .others__name { color: var(--muted); }
 
-    .cs-p { margin-bottom: 1.4rem; }
-    .cs-p:last-child { margin-bottom: 0; }
-
-    .cs-link {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 0.15em;
-      transition: color var(--transition), border-color var(--transition);
-    }
-    .cs-link:hover { color: var(--ink-soft); border-color: var(--ink-soft); }
-
-    /* ─── Reflection list ──────────────────────────────────── */
-    .reflection__list { list-style: none; margin-top: 1rem; }
-    .reflection__list li {
-      display: flex;
-      gap: 0.7rem;
-      align-items: baseline;
-      padding-block: 0.35rem;
-    }
-    .reflection__list li::before { content: '\2192'; flex-shrink: 0; }
-
-    /* ─── Next project ─────────────────────────────────────── */
-    .next-project {
-      display: block;
-      padding-block: 5.5rem 6.5rem;
-    }
-    .next-project .wrap-text { grid-column: 2 / 12; }
-    .next-project__label {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 0.8rem;
-    }
-    .next-project__title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.4vw, 2.625rem);
-      line-height: 1.15;
-      transition: color var(--transition);
-    }
-    a.next-project:hover .next-project__title { color: var(--ink-soft); }
-
-    .rule-section { padding-top: 5.5rem; }
-    .rule-section hr { grid-column: 2 / 12; }
-
-    /* ─── Footer ───────────────────────────────────────────── */
+    /* ─── Footer (same as homepage) ────────────────────────── */
     .footer {
-      background: var(--ink);
-      color: var(--bone);
-      padding-block: 4.5rem 3.5rem;
+      background: var(--placeholder);
+      color: var(--ink);
+      padding-block: 6.5rem 4.5rem;
     }
     .footer__inner {
-      grid-column: 1 / 13;
+      grid-column: 2 / 12;                      /* same columns as page content */
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(10, 1fr);
       column-gap: var(--gutter);
       row-gap: 5rem;
     }
-    .footer__chat {
-      grid-column: 1 / 6;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .footer__chat { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: space-between; }
     .footer__chat-line {
       font-size: 0.875rem;
       font-weight: 700;
@@ -322,10 +302,8 @@
     .footer__social { display: inline-flex; }
     .footer__socials { display: flex; gap: 1rem; align-self: flex-start; }
     .footer__social svg { width: 20px; height: 20px; }
-
     .footer__contact { grid-column: 7 / 11; }
-    .footer__pages   { grid-column: 11 / 13; }
-    .footer__contact, .footer__pages {
+    .footer__contact {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -339,24 +317,23 @@
     .footer__fields { display: flex; gap: 3rem; flex-wrap: wrap; }
     .footer__field-label {
       display: block;
+      font-family: var(--font-mono);
       font-size: 0.6875rem;
-      font-weight: 700;
+      font-weight: 400;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--ink);
       margin-bottom: 0.4rem;
     }
     .footer__field-value {
       font-size: 0.9375rem;
-      font-weight: 700;
+      font-weight: 400;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
     }
+    .footer a.footer__field-value:hover { opacity: 0.7; }
     .footer a { transition: opacity var(--transition); }
-    .footer a.footer__field-value:hover,
-    .footer__pages a:hover,
-    .footer__social:hover { opacity: 0.7; }
     .copy-btn {
       background: none;
       border: none;
@@ -368,19 +345,13 @@
     }
     .copy-btn:hover { opacity: 0.7; }
     .copy-btn svg { width: 14px; height: 14px; }
-    .footer__pages-links {
-      display: flex;
-      gap: 2rem;
-      align-items: baseline;
-      font-size: 0.9375rem;
-      font-weight: 700;
-    }
 
-    /* ─── Focus + motion ───────────────────────────────────── */
+    /* ─── Focus visibility ─────────────────────────────────── */
     a:focus-visible, button:focus-visible {
       outline: 2px solid currentColor;
       outline-offset: 3px;
     }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
@@ -389,27 +360,55 @@
     /* ─── Responsive ───────────────────────────────────────── */
     @media (max-width: 1024px) {
       :root { --margin: 48px; }
-      .span-content, .hero__rule, .hero__cta, .hero__meta,
-      .cs-section .wrap-text, .cs-figure figure, .cs-figure .fig-inner,
-      .cs-figure-pair .pair-inner,
-      .next-project .wrap-text, .rule-section hr { grid-column: 1 / 13; }
-      .hero__tagline { grid-column: 1 / 10; }
-      .hero__meta { grid-template-columns: repeat(2, 1fr); }
-      .hero__meta-item { grid-column: auto; }
+      .span-content, .span-read, .meta__row, .pair, .compare { grid-column: 1 / 13; }
+      .span-narrow { grid-column: 1 / 10; }
+      .meta__row { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
+      .footer__inner { grid-column: 1 / 13; grid-template-columns: repeat(12, 1fr); }
+      .footer__chat { grid-column: 1 / 6; }
+      .footer__contact { grid-column: 7 / 13; }
     }
 
     @media (max-width: 720px) {
+      /* Mobile header: Work · name · About, solid bar, no animation */
+      .site-header,
+      .site-header.is-condensed {
+        background: var(--bg);
+        padding-block: 1rem;
+        transition: none;
+      }
+      .site-header__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+      .site-header__logo,
+      .site-header.is-condensed .site-header__logo {
+        font-size: clamp(0.8125rem, 3.9vw, 1rem);  /* Area Extended runs wide — keeps it on one line on small phones */
+        line-height: 1.3;
+        white-space: nowrap;
+        text-align: center;
+        transition: none;
+      }
+      .site-header__nav { display: none; }
+      .site-header__mlink {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+      }
+      .site-header__mlink--left  { justify-self: start; }
+      .site-header__mlink--right { justify-self: end; }
       :root { --margin: 24px; }
-      body { font-size: 1.125rem; }
-      .nav { padding-block: 1.4rem; }
-      .nav__links { gap: 2rem; }
-      .hero { padding-top: 3.5rem; }
-      .hero__tagline { grid-column: 1 / 13; }
-      .hero__meta { grid-template-columns: 1fr; row-gap: 1.5rem; margin-top: 3rem; }
-      .cs-section { padding-top: 4rem; }
-      .cs-figure, .cs-figure-pair { padding-top: 3rem; }
-      .cs-figure-pair .pair-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .footer__chat, .footer__contact, .footer__pages { grid-column: 1 / 13; }
+      body { font-size: 1.0625rem; }
+      .hero { padding-top: calc(2rem + 1.3rem + 1.5rem); }
+      .span-narrow { grid-column: 1 / 13; }
+      .meta__row { grid-template-columns: 1fr; row-gap: 1.5rem; }
+      .section, .figure { padding-top: 4.5rem; }
+      .pair, .compare { grid-template-columns: 1fr; }
+      .others { padding-block: 5.5rem; }
+      .others__list { grid-template-columns: repeat(3, 1fr); justify-self: stretch; }
+      .others__name { font-size: 0.75rem; }
+      .footer__chat, .footer__contact { grid-column: 1 / 13; }
       .footer__inner { row-gap: 3.5rem; }
       .footer__socials { margin-top: 2rem; }
       .footer h3 { margin-bottom: 1.5rem; }
@@ -418,194 +417,232 @@
 </head>
 <body>
 
-<!-- ─── NAV ──────────────────────────────────────────────── -->
-  <nav class="nav grid">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo">Jennifer Yaya Falanga</a>
-      <div class="nav__links">
-        <a href="index.html#work">Work</a>
-        <a href="archives.html">Archive</a>
-        <a href="index.html#about">About</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ─── HERO ─────────────────────────────────────────────── -->
-  <header class="hero grid">
-    <div class="span-content">
-      <span class="eyebrow hero__eyebrow">Motion Design · Multimedia · University of Ottawa · 2025</span>
-      <h1 class="hero__title">uOttawa</h1>
-    </div>
-    <hr class="rule hero__rule" />
-    <p class="hero__tagline">
-      Motion graphics, logo animation, and instructional video production for the University of Ottawa's Teaching and Learning Support Service, built for clarity, accessibility, and thousands of learners across faculties.
-    </p>
-    <div class="hero__meta">
-      <div class="hero__meta-item">
-        <span class="meta-label">Role</span>
-        <p class="meta-value">Multimedia Designer · Motion Designer</p>
-      </div>
-      <div class="hero__meta-item">
-        <span class="meta-label">Context</span>
-        <p class="meta-value">University of Ottawa — TLSS</p>
-      </div>
-      <div class="hero__meta-item">
-        <span class="meta-label">Deliverables</span>
-        <p class="meta-value">Logo systems, motion graphics suites, presentation templates, instructional video</p>
-      </div>
+  <!-- ─── HEADER ───────────────────────────────────────────── -->
+  <header class="site-header grid">
+    <div class="site-header__inner span-content">
+      <a href="index.html#work" class="site-header__mlink site-header__mlink--left">Work</a>
+      <a href="index.html" class="site-header__logo" aria-label="Jennifer Yaya Falanga — home">Jennifer Yaya Falanga</a>
+      <a href="index.html#work" class="site-header__nav">Projects</a>
+      <a href="index.html#top" class="site-header__mlink site-header__mlink--right">About</a>
     </div>
   </header>
 
-  <div class="cs-figure grid">
-    <figure class="fig-inner">
-      <img
-        src="img/JF_WEB_uOttawa_10.jpg"
-        alt="uOttawa motion graphics work — collection of multimedia design projects"
-        width="1360" height="595"
-        loading="eager"
-      />
+  <main>
+
+    <!-- ─── HERO IMAGE (5:3) ──────────────────────────────────── -->
+    <div class="hero grid">
+      <div class="media media--wide span-content">
+        <img src="img/uottawa-thumb.jpg" alt="CAN-SIMPLAN — planner review dashboard" onerror="this.remove()">
+      </div>
+    </div>
+
+
+    <!-- ─── TITLE ─────────────────────────────────────────────── -->
+    <header class="title grid">
+      <div class="span-content">
+        <span class="eyebrow eyebrow--soft title__tags">UX Design · Civic Technology · AI</span>
+        <h1 class="title__h1">uOttawa</h1>
+      </div>
+    </header>
+
+
+    <!-- ─── METADATA ──────────────────────────────────────────── -->
+    <section class="meta grid" aria-label="Project details">
+      <dl class="meta__row">
+        <div>
+          <dt class="eyebrow eyebrow--soft meta__label">Role</dt>
+          <dd class="meta__value">Multimedia Designer, Motion Designer</dd>
+        </div>
+        <div>
+          <dt class="eyebrow eyebrow--soft meta__label">Disciplines</dt>
+          <dd class="meta__value">Digital Experience Design, Motion Design, Visual Systems, Accessibility</dd>
+        </div>
+        <div>
+          <dt class="eyebrow eyebrow--soft meta__label">Languagess</dt>
+          <dd class="meta__value">English and French</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ─── INTRO (tagline + short column + button) ───────────── -->
+    <section class="intro grid">
+      <div class="span-narrow">
+        <div class="intro__body">
+          <p>At the University of Ottawa, I designed digital learning experiences, visual systems and multimedia content for a bilingual academic community.</p>
+          <p>I collaborated with faculty members, subject-matter experts, developers and fellow designers to translate complex information into accessible, contemporary visual experiences.</p>
+          <p>Beyond individual deliverables, I developed reusable production systems, improved course navigation and explored new technologies to make design and production more efficient across faculties.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <span class="eyebrow section__label">Designing beyond individual deliverables</span>
+        <h2 class="section__heading">01. Building systems for consistency</h2>
+        <div class="section__body">
+          <p>I built a reusable motion production system from scratch, developing templates, style guides and a documented motion language.</p>
+          <p class="space-after">The system enabled a three-person team to produce consistent branded assets at institutional scale while accommodating the distinct visual identities of academic programs.</p>
+        </div>
+
+        <h2 class="section__heading">02. Identifying opportunities for innovation</h2>
+        <div class="section__body">
+          <p>While working on Faculty of Medicine content, I identified an inefficiency in the narration production workflow.</p>
+          <p class="space-after">I evaluated ElevenLabs and implemented an AI-assisted production workflow, with projected time savings of approximately 30% for applicable content.</p>
+        </div>
+
+        <h2 class="section__heading">03. Leading collaborative design initiatives</h2>
+        <div class="section__body">
+          <p>I led a four-person team to deliver the French MBA program's identity system, digital assets and print collateral within three weeks.</p>
+          <p class="space-after">I evaluated ElevenLabs and implemented an AI-assisted production workflow, with projected time savings of approximately 30% for applicable content.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <span class="eyebrow section__label">Selected work</span>
+        <h2 class="section__heading">SILC — Bilingual visual identity</h2>
+        <div class="section__body">
+          <p>I designed a bilingual logo system for the Supra-Institutional Learning Communities initiative, reflecting its collaborative purpose while accommodating French and English applications across digital and print communications.</p>
+        </div>
+    </section>
+
+    <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
+    <figure class="figure grid">
+      <div class="span-content">
+        <div class="media media--wide">
+          <img src="img/uottawa-02.jpg" alt="" onerror="this.remove()">
+        </div>
+      </div>
     </figure>
-  </div>
 
-  <!-- ═══════════════════════════════════════════════════
-       ② OVERVIEW
-  ═══════════════════════════════════════════════════ -->
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <h2 class="section__heading">Executive Master of Health Administration — Motion graphics</h2>
+        <div class="section__body">
+          <p>I translated the program's existing visual identity into animated transitions, establishing a consistent motion language for instructional videos and presentation materials. Visual identity by Gisèle Richard.</p>
+        </div>
+    </section>
 
-  <section class="cs-section grid">
-    <div class="wrap-text">
-
-      <span class="eyebrow cs-eyebrow">Overview</span>
-      <h2 class="cs-h2">Motion and multimedia <em>across the university</em></h2>
-
-      <p class="cs-p">
-        During my time at the University of Ottawa, I worked across brand identity, motion graphics, and instructional video, producing content viewed by thousands of learners across multiple faculties. The work required designing within systems I didn't build, adapting to brand standards set by other designers, accessibility requirements, and pedagogical goals that came before the visual layer.
-      </p>
-
-      <p class="cs-p">
-        Each project had a different audience, a different tone, and a different set of constraints, which meant the most useful skill wasn't a tool or a technique. It was knowing how to read a brief.
-      </p>
-
-    </div>
-  </section>
-
-  <!-- PROJECT 01 — SILC Logo -->
-  <div class="cs-figure grid"><figure class="fig-inner">
-    <img
-      src="img/JF_WEB_uOttawa_2.jpg"
-      alt="SILC bilingual logo — mark combining structure and collaboration"
-      loading="lazy"
-    />
-    <figcaption><strong>Identity Design — SILC: Bilingual Visual Identity.</strong> I designed the bilingual visual identity for the Supra-Institutional Learning Communities (SILC) initiative, a logo system that functions clearly in both French and English contexts. The mark reflects how the program connects learners across faculties and institutions: structured, collaborative, and cross-disciplinary. The final identity is accessible and ready for use across digital and print communications.</figcaption>
-  </figure></div>
-
-  <!-- PROJECT 02 + 03 — Motion pair -->
-  <div class="cs-figure-pair grid">
-    <div class="pair-inner">
-      <figure>
-        <img
-          src="img/JF_WEB_uOttawa_1.gif"
-          alt="Executive MHA — brand-aligned slide transition animations"
-          width="580"
-          loading="lazy"
-        />
-        <figcaption>
-          <span class="fig-label">Motion Graphics</span>
-          <span class="fig-title">Executive MHA — Slide Transitions</span>
-          A set of smooth, brand-aligned slide transitions for the Executive MHA program's video and presentation materials. Working within the visual identity designed by my colleague. The animations are calibrated for instructional pacing, subtle enough not to compete with content, polished enough to hold attention across long-form video.
-        </figcaption>
-      </figure>
-      <figure>
-        <img
-          src="img/JF_WEB_uOttawa_3.gif"
-          alt="Telfer School of Management — bilingual text and lower third animations"
-          width="580"
-          loading="lazy"
-        />
-        <figcaption>
-          <span class="fig-label">Motion Graphics</span>
-          <span class="fig-title">Telfer — Text &amp; Lower Third Animations</span>
-          Clean, bilingual text and lower-third animations for the French MBA program, aligned to the visual identity designed by Gisèle Richard. The motion system emphasizes precision, clarity, and rhythm, supporting interviews and promotional content, and providing a visual language that scales across future communications.
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <!-- PROJECT 04 — Styleframes -->
-  <div class="cs-figure grid" style="padding-top: 4.5rem;"><figure class="fig-inner">
-    <img
-      src="img/JF_WEB_uOttawa_8.jpg"
-      alt="Telfer MAA program — video styleframes"
-      loading="lazy"
-    />
-    <figcaption><strong>Visual Direction — Telfer MAA: Video Styleframes.</strong> A suite of styleframes establishing the visual direction for a series of academic and promotional videos for the Maîtrise en administration des affaires program. The styleframes explored composition, colour, and motion cues that balanced faculty branding with a more contemporary, human-centred feel, guiding the animation approach and ensuring visual consistency across all program assets.</figcaption>
-  </figure></div>
-
-  <!-- PROJECT 05 + 06 — Lettres françaises pair -->
-  <div class="cs-figure-pair grid" style="padding-top: 4.5rem;">
-    <div class="pair-inner">
-      <figure>
-        <img
-          src="img/JF_WEB_uOttawa_6.gif"
-          alt="Lettres françaises — typography-driven end title animation"
-          width="580"
-          loading="lazy"
-        />
-        <figcaption>
-          <span class="fig-label">Motion Graphics</span>
-          <span class="fig-title">Lettres françaises — End Title</span>
-          A refined end-title animation for the Maîtrise ès arts en lettres françaises program. The motion is clean, understated, and typography-driven, designed to close videos with clarity and unify program assets with a consistent visual signature.
-        </figcaption>
-      </figure>
-      <figure>
-        <img
-          src="img/JF_WEB_uOttawa_7.gif"
-          alt="Lettres françaises — full motion graphics branding suite"
-          width="580"
-          loading="lazy"
-        />
-        <figcaption>
-          <span class="fig-label">Motion Graphics</span>
-          <span class="fig-title">Lettres françaises — Branding Suite</span>
-          A cohesive motion graphics suite, animated titles, lower thirds, and transitions, designed to hold its character whether running in French or English, and to feel considered rather than templated.
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <!-- PROJECT 07 — Bruyère -->
-  <div class="cs-figure grid" style="padding-top: 4.5rem;"><figure class="fig-inner">
-    <img
-      src="img/JF_WEB_uOttawa_10.jpg"
-      alt="Ontario CLRI at Bruyère — accessible PowerPoint presentation template"
-      width="1360" height="700"
-      loading="lazy"
-    />
-    <figcaption><strong>Presentation Design — Ontario CLRI at Bruyère: Presentation Template.</strong> A comprehensive, brand-aligned PowerPoint template for Ontario CLRI at Bruyère Health, supporting teaching, outreach, and long-term care training initiatives. The deck brings together accessible layouts, cohesive typography, and flexible content structures that accommodate both clinical information and narrative storytelling, standardizing presentations across the organization for diverse audiences.</figcaption>
-  </figure></div>
-
-  <!-- ═══════════════════════════════════════════════════
-       ③ REFLECTION
-  ═══════════════════════════════════════════════════ -->
-
-  <section class="cs-section grid">
-    <div class="wrap-text">
-
-      <span class="eyebrow cs-eyebrow">Reflection</span>
-      <h2 class="cs-h2">What designing for institutions <em>actually demands</em></h2>
-
-      <p class="cs-p">
-        Working across the University of Ottawa sharpened skills I rely on constantly: designing within systems I didn't create, working within brand constraints set by other designers, and prioritizing the needs of learners who have limited time and high stakes.
-      </p>
-
-      <p class="cs-p">
-        The most challenging and rewarding work was finding room for genuine visual quality within institutional constraints, making something that feels considered without disrupting the system it has to live inside.
-      </p>
-
-    </div>
-  </section>
+      <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
+    <figure class="figure grid">
+      <div class="span-content">
+        <div class="media media--wide">
+          <img src="img/uottawa-03.gif" alt="" onerror="this.remove()">
+        </div>
+      </div>
+    </figure>
 
 
-<!-- ─── FOOTER ───────────────────────────────────────────── -->
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <h2 class="section__heading">Telfer School of Management — Video styleframes</h2>
+        <div class="section__body">
+          <p>I explored composition, typography, colour and motion through a series of styleframes, balancing stakeholder requests for a contemporary aesthetic with established institutional branding.</p>
+    </section>
+
+      <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
+    <figure class="figure grid">
+      <div class="span-content">
+        <div class="media media--wide">
+          <img src="img/uottawa-01.gif" alt="" onerror="this.remove()">
+        </div>
+      </div>
+    </figure>
+
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <h2 class="section__heading">Lettres françaises — Animated end titles</h2>
+        <div class="section__body">
+          <p>I designed a typography-led closing animation that extends the program's visual identity into video while preserving its understated academic character. Visual identity by Gisèle Richard.</p>
+    </section>
+
+      <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
+    <figure class="figure grid">
+      <div class="span-content">
+        <div class="media media--wide">
+          <img src="img/uottawa-07.gif" alt="" onerror="this.remove()">
+        </div>
+      </div>
+    </figure>
+
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <h2 class="section__heading">Lettres françaises — Motion graphics suite</h2>
+        <div class="section__body">
+          <p>I developed a coordinated system of animated titles, lower thirds and transitions, providing reusable assets for consistent video production. Visual identity by Gisèle Richard.</p>
+    </section>
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <h2 class="section__heading">Ontario CLRI at Bruyère — Presentation design system</h2>
+        <div class="section__body">
+          <p>I designed a reusable PowerPoint template for teaching, outreach and long-term care training. Flexible layouts, accessible typography and clear content hierarchy support a range of educational and clinical communication needs.</p>
+    </section>
+
+      <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
+    <figure class="figure grid">
+      <div class="span-content">
+        <div class="media media--wide">
+          <img src="img/uottawa-10.jpg" alt="" onerror="this.remove()">
+        </div>
+      </div>
+    </figure>
+
+
+    <!-- ─── SECTION ───────────────────────────────────────────── -->
+    <section class="section grid">
+      <div class="span-read">
+        <span class="eyebrow section__label">Reflection</span>
+        <h2 class="section__heading">Designing within real-world constraints</h2>
+        <div class="section__body">
+          <p>Working within a large academic institution taught me to balance creative ambition with accessibility, stakeholder expectations, established design systems and production realities.</p>
+          <p>It shaped how I approach design today: considering not only the quality of an individual experience, but also how it can be maintained, adapted and scaled by the people responsible for delivering it.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- ─── OTHER PROJECTS ────────────────────────────────────── -->
+    <nav class="others grid" aria-labelledby="othersLabel">
+      <span class="eyebrow others__label" id="othersLabel">Other Projects</span>
+      <ul class="others__list">
+        <li>
+          <a class="others__card" href="clara-app.html">
+            <div class="media"><img src="img/clara-next.png" alt="" onerror="this.remove()"></div>
+            <span class="eyebrow others__name">Clara</span>
+          </a>
+        </li>
+        <li>
+          <a class="others__card" href="uottawa.html">
+            <div class="media"><img src="img/can-simplan-next.png" alt="" onerror="this.remove()"></div>
+            <span class="eyebrow others__name">CAN-SIMPLAN</span>
+          </a>
+        </li>
+        <li>
+          <a class="others__card" href="https://jenniferyaya.github.io/aura-fact/">
+            <div class="media"><img src="img/aurafact-next.png" alt="" onerror="this.remove()"></div>
+            <span class="eyebrow others__name">Aurafact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </main>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────── -->
   <footer class="footer grid">
     <div class="footer__inner">
 
@@ -649,15 +686,6 @@
               Download resume &darr;
             </a>
           </div>
-        </div>
-      </div>
-
-      <div class="footer__pages">
-        <h3>Pages</h3>
-        <div class="footer__pages-links">
-          <a href="index.html#work">Work</a>
-          <a href="archives.html">Archive</a>
-          <a href="index.html#about">About</a>
         </div>
       </div>
 

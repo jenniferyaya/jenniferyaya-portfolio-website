@@ -4,40 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jennifer Yaya Falanga — UX &amp; Product Designer</title>
-  <meta name="description" content="Yaya Falanga is a UX and product designer in Ottawa designing AI products that earn trust — decision-support tools, oversight interfaces, and working agents." />
+  <meta name="description" content="Jennifer Yaya Falanga is a UX designer in Ottawa with a background in graphic and multimedia design." />
 
+  <link rel="preload" href="fonts/GT-Pressura-Mono-Text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/rwl3qku.css">
 
   <style>
     /* ══════════════════════════════════════════════
        Yaya Falanga — Portfolio
-       Homepage. DESIGN TOKENS — new system, replaces
-       maroon/Mr Eaves. Self-contained styles; tokens
-       to be extracted to a shared stylesheet once
-       remaining pages are redesigned.
+       Homepage redesign (v2)
+       Motion:
+         1. Logo snaps between large/small on scroll,
+            0.5s transition (easing set by --logo-ease)
+         2. About text is scroll-linked: moves up and
+            fades to 0 over the first
+            --about-fade-distance px of scrolling
        ══════════════════════════════════════════════ */
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ─── Self-hosted fonts ────────────────────────────────── */
+    /* @font-face is a top-level rule — it can't live inside :root.
+       The path is relative to this HTML file (styles are inline). */
+    @font-face {
+      font-family: "GT Pressura Mono";
+      src: url("fonts/GT-Pressura-Mono-Text.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* ─── Design Tokens ────────────────────────────────────── */
     :root {
       /* Colour */
-      --bg:        #FEFEFE;   /* Page background */
-      --ink:       #320300;   /* Primary text + fills (footer, buttons) */
-      --highlight: #CAA3A3;   /* Decorative only: dividers, chip backgrounds, dark-surface text — fails WCAG as text on --bg */
-      --muted:     #806767;   /* AA-safe secondary/inactive text on --bg, 5.14:1 */
-      --bone:      #FEFEFE;   /* Light text on ink fills */
-      --placeholder:#DBDBDB;  /* Image placeholder grey */
+      --bg:        #faf9f7;
+      --ink:       #121212;
+      --highlight: #CAA3A3;   /* Decorative only — fails WCAG as text on --bg */
+      --muted:     #806767;   /* AA-safe secondary text on --bg, 5.14:1 */
+      --bone:      #FEFEFE;
+      --placeholder:#ebebeb;
 
       /* Type */
       --font-display: "area-extended", "Helvetica Neue", Arial, sans-serif;
       --font-body:    "area-normal", "Helvetica Neue", Arial, sans-serif;
+      --font-mono:    "GT Pressura Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
       /* Grid — 12 col / 80px margins / 16px gutter */
       --margin: 80px;
       --gutter: 16px;
 
       --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* ─── Header motion ─── */
+      --logo-lg: clamp(2.5rem, 5.6vw, 5.25rem);  /* expanded (top of page) */
+      --logo-sm: 1.75rem;                         /* condensed (scrolled)  */
+      --logo-lh: 1.1;
+      --header-pad-lg: 3.5rem;
+      --header-pad-sm: 1.5rem;
+      --logo-duration: 0.5s;
+      --logo-ease: ease-in;
+
+      /* ─── About motion ─── */
+      --about-travel: 170px;                      /* how far the text rises before it's gone */
+      --about-fade-distance: 180px;               /* scroll distance over which it rises + fades */
     }
 
     html { scroll-behavior: smooth; }
@@ -63,226 +92,191 @@
       column-gap: var(--gutter);
       padding-inline: var(--margin);
     }
-
-    /* Content spans 10 of 12 columns (cols 2–11) */
     .span-content { grid-column: 2 / 12; }
 
     /* ─── Shared text styles ───────────────────────────────── */
     .eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      font-weight: 400;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
     .eyebrow--soft { color: var(--muted); }
 
-    .text-link {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-      text-decoration-thickness: 1px;
-      transition: text-decoration-color var(--transition);
-    }
-    .text-link:hover { text-decoration-color: var(--highlight); }
-
-    hr.rule {
-      border: none;
-      border-top: 1px solid var(--highlight);
-    }
-
-    /* ─── Navigation ───────────────────────────────────────── */
-    .nav {
-      position: sticky;
-      top: 0;
+    /* ─── Header (fixed) ───────────────────────────────────── */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
       z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid #ECECEC;
-      align-items: center;
-      padding-block: 2rem;
+      background: transparent;
+      padding-block: var(--header-pad-lg) 1rem;
+      transition: padding var(--logo-duration) var(--logo-ease);
     }
-    .nav__inner {
+    .site-header__inner {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 2rem;
     }
-    .nav__logo {
+    .site-header__logo {
       font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 400;
+      font-size: var(--logo-lg);
+      line-height: var(--logo-lh);
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+      transition: font-size var(--logo-duration) var(--logo-ease);
     }
-    .nav__links {
-      display: flex;
-      gap: 4.5rem;
-      font-size: 0.85rem;
-    }
-    .nav__links a {
+    .site-header__nav {
+      font-family: var(--font-display);
+      font-size: 1rem;
       transition: color var(--transition);
     }
-    .nav__links a:hover { color: var(--muted); }
+    .site-header__nav:hover { color: var(--muted); }
+    .site-header__mlink { display: none; }
 
-    /* ─── Hero ─────────────────────────────────────────────── */
-    .hero { padding-block: 7rem 0; }
+    .site-header.is-condensed { padding-block: var(--header-pad-sm) var(--header-pad-sm); }
+    .site-header.is-condensed .site-header__logo { font-size: var(--logo-sm); }
 
-    .hero__eyebrow { display: block; margin-bottom: .25rem; }
-
-    .hero__title {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 2.5vw, 5.5rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: 0.005em;
-      max-width: 14ch;
-      margin-bottom: 3.5rem;
+    /* ─── Intro / About ────────────────────────────────────── */
+    /* Top padding reserves the expanded header's height so the
+       fixed header never pushes content around when it shrinks. */
+    .intro {
+      padding-top: calc(var(--header-pad-lg) + 1rem + (var(--logo-lg) * var(--logo-lh)) + 1.5rem);
     }
-
-    .hero__rule { grid-column: 2 / 12; }
-
-    .hero__intro {
-      grid-column: 2 / 7;
-      margin-top: 2.5rem;
-      font-size: 1rem;
+    .intro__body {
+      grid-column: 2 / 8;
+      font-size: 1.0625rem;
+      will-change: transform, opacity;
     }
+    .intro__body p + p { margin-top: 1.4rem; }
 
     /* ─── Selected Work ────────────────────────────────────── */
-    .work { padding-top: 8rem; }
+    .work { padding-top: 6rem; scroll-margin-top: 5rem; }
+    .work__label { grid-column: 2 / 12; margin-bottom: 2.5rem; }
 
-    .work__label { display: block; margin-bottom: 2.5rem; }
-
-    .work__grid {
+    .work__list {
       grid-column: 2 / 12;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--gutter);
-      row-gap: 3.5rem;
-      padding-bottom: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5rem;
     }
 
     .card {
-      display: block;
-      position: relative;
+      display: grid;
+      grid-template-columns: 5fr 3fr;   /* image ≈62.5% of content width (+25%) */
+      column-gap: var(--gutter);
+      align-items: end;
     }
-
     .card__media {
+      grid-column: 1;
       position: relative;
       overflow: hidden;
-      margin-bottom: 1.1rem;
+      aspect-ratio: 5 / 3;
+      background: var(--placeholder);
     }
-
     .card__media img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      background: var(--placeholder); /* placeholder grey until image exists */
       transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
-
     .card:hover .card__media img { transform: scale(1.035); }
 
-    .card__tags {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
+    .card__text { grid-column: 2; padding-left: 1rem; }
+
+    .card__tags { display: block; margin-top: 1rem; font-size: 0.85rem; }
 
     .card__title {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: clamp(0.90rem, 2.1vw, 2.10rem);
       font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 0.4rem;
       transition: color var(--transition);
     }
     .card:hover .card__title { color: var(--muted); }
 
     .card__body {
-      font-size: 0.9rem;
+      font-size: 1.10rem;
+      line-height: 1.3;
+      max-width: 34ch;
+    }
+
+    /* ─── Other Projects ───────────────────────────────────── */
+    .other { padding-block: 7rem 10rem; }
+    .other__label { grid-column: 2 / 12; margin-bottom: 1.5rem; }
+    .other__list { grid-column: 2 / 12; list-style: none; }
+    .other__list li + li { margin-top: 0.6rem; }
+    .other__list a {
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      transition: color var(--transition);
+    }
+    .other__list a:hover { color: var(--muted); }
+    .other__meta {
+      margin-left: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      letter-spacing: 0.1em;
+
       color: var(--muted);
-      max-width: 82ch;
     }
 
-    /* ─── About ────────────────────────────────────────────── */
-    .about { padding-block: 5rem 8rem; }
-
-    .about__rule { grid-column: 2 / 12; margin-bottom: 5rem; }
-
-    .about__label { grid-column: 2 / 5; }
-
-    .about__body { grid-column: 6 / 12; }
-    .about__body p + p { margin-top: 1.4rem; }
-
-    /* ─── Footer ───────────────────────────────────────────── */
+    /* ─── Footer (carried over unchanged) ──────────────────── */
     .footer {
-      background: var(--ink);
-      color: var(--bone);
-      padding-block: 4.5rem 3.5rem;
+      background: var(--placeholder);
+      color: var(--ink);
+      padding-block: 6.5rem 4.5rem;
     }
-
     .footer__inner {
-      grid-column: 1 / 13;
+      grid-column: 2 / 12;                      /* same columns as page content */
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(10, 1fr);
       column-gap: var(--gutter);
       row-gap: 5rem;
     }
-
     .footer__chat { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: space-between; }
-
     .footer__chat-line {
       font-size: 0.875rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-
-    .footer__social {
-      display: inline-flex;
-    }
+    .footer__social { display: inline-flex; }
     .footer__socials { display: flex; gap: 1rem; align-self: flex-start; }
     .footer__social svg { width: 20px; height: 20px; }
 
     .footer__contact { grid-column: 7 / 11; }
-    .footer__pages   { grid-column: 11 / 13; }
-
-    .footer__contact, .footer__pages {
+    .footer__contact {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .footer h3 {
       font-family: var(--font-body);
       font-size: 0.9375rem;
       font-weight: 700;
       margin-bottom: 2.75rem;
     }
-
-    .footer__fields {
-      display: flex;
-      gap: 3rem;
-      flex-wrap: wrap;
-    }
-
+    .footer__fields { display: flex; gap: 3rem; flex-wrap: wrap; }
     .footer__field-label {
       display: block;
+      font-family: var(--font-mono);
       font-size: 0.6875rem;
-      font-weight: 700;
+      font-weight: 400;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--highlight);
+      color: var(--ink);
       margin-bottom: 0.4rem;
     }
-
     .footer__field-value {
       font-size: 0.9375rem;
-      font-weight: 700;
+      font-weight: 400;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
     }
-
-    .footer a.footer__field-value:hover,
-    .footer__pages a:hover { opacity: 0.7; }
+    .footer a.footer__field-value:hover { opacity: 0.7; }
     .footer a { transition: opacity var(--transition); }
 
     .copy-btn {
@@ -297,13 +291,6 @@
     .copy-btn:hover { opacity: 0.7; }
     .copy-btn svg { width: 14px; height: 14px; }
 
-    .footer__pages-links {
-      display: flex;
-      gap: 2rem;
-      align-items: baseline;
-      font-size: 0.9375rem;
-      font-weight: 700;
-    }
 
     /* ─── Focus visibility ─────────────────────────────────── */
     a:focus-visible, button:focus-visible {
@@ -311,6 +298,7 @@
       outline-offset: 3px;
     }
 
+    /* ─── Reduced motion ───────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
@@ -319,166 +307,127 @@
     /* ─── Responsive ───────────────────────────────────────── */
     @media (max-width: 1024px) {
       :root { --margin: 48px; }
-      .span-content, .hero__rule, .about__rule { grid-column: 1 / 13; }
-      .hero__intro { grid-column: 1 / 9; }
-      .work__grid { grid-column: 1 / 13; }
-      .about__label { grid-column: 1 / 13; margin-bottom: 2rem; }
-      .about__body { grid-column: 1 / 13; }
+      .span-content, .work__label, .work__list,
+      .other__label, .other__list { grid-column: 1 / 13; }
+      .intro__body { grid-column: 1 / 10; }
+      .footer__inner { grid-column: 1 / 13; grid-template-columns: repeat(12, 1fr); }
+      .footer__chat { grid-column: 1 / 6; }
+      .footer__contact { grid-column: 7 / 13; }
     }
 
     @media (max-width: 720px) {
+      /* Mobile header: Work · name · About, solid bar, no animation */
+      .site-header,
+      .site-header.is-condensed {
+        background: var(--bg);
+        padding-block: 1rem;
+        transition: none;
+      }
+      .site-header__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+      .site-header__logo,
+      .site-header.is-condensed .site-header__logo {
+        font-size: clamp(0.8125rem, 3.9vw, 1rem);  /* Area Extended runs wide — keeps it on one line on small phones */
+        line-height: 1.3;
+        white-space: nowrap;
+        text-align: center;
+        transition: none;
+      }
+      .site-header__nav { display: none; }
+      .site-header__mlink {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+      }
+      .site-header__mlink--left  { justify-self: start; }
+      .site-header__mlink--right { justify-self: end; }
       :root { --margin: 24px; }
-      body { font-size: 1.125rem; }
-      .nav { padding-block: 1.4rem; }
-      .nav__links { gap: 2rem; }
-      .hero { padding-top: 4.5rem; }
-      .hero__title { margin-bottom: 2.5rem; }
-      .hero__intro { grid-column: 1 / 13; }
-      .work { padding-top: 5rem; }
-      .work__grid { grid-template-columns: 1fr; row-gap: 2.75rem; padding-bottom: 4.5rem; }
-      .footer__chat, .footer__contact, .footer__pages { grid-column: 1 / 13; }
+      body { font-size: 1.0625rem; }
+      .intro { padding-top: calc(2rem + 1.3rem + 3rem); }
+      .intro__body { grid-column: 1 / 13; }
+      .work { padding-top: 4rem; }
+      .work__list { gap: 3.5rem; }
+      .card { grid-template-columns: 1fr; }
+      .card__media, .card__text { grid-column: 1; }
+      .card__text { padding-left: 0; margin-top: 1.1rem; }
+      .card__body { font-size: 1.0625rem; }
+      .other { padding-block: 5rem 6rem; }
+      .footer__chat, .footer__contact { grid-column: 1 / 13; }
       .footer__inner { row-gap: 3.5rem; }
       .footer__socials { margin-top: 2rem; }
       .footer h3 { margin-bottom: 1.5rem; }
     }
+
   </style>
 </head>
 <body>
 
-  <!-- ─── NAV ──────────────────────────────────────────────── -->
-  <nav class="nav grid">
-    <div class="nav__inner span-content" style="grid-column: 1 / 13;">
-      <a href="index.html" class="nav__logo">Jennifer Yaya Falanga</a>
-      <div class="nav__links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-      </div>
+  <!-- ─── HEADER ───────────────────────────────────────────── -->
+  <header class="site-header grid" id="siteHeader">
+    <div class="site-header__inner span-content">
+      <a href="#work" class="site-header__mlink site-header__mlink--left">Work</a>
+      <a href="#top" class="site-header__logo" aria-label="Jennifer Yaya Falanga — back to top">Jennifer Yaya Falanga</a>
+      <a href="#work" class="site-header__nav">Projects</a>
+      <a href="#top" class="site-header__mlink site-header__mlink--right">About</a>
     </div>
-  </nav>
-
-
-  <!-- ─── HERO ─────────────────────────────────────────────── -->
-  <header class="hero grid">
-    <div class="span-content">
-      <span class="eyebrow hero__eyebrow">UX Designer</span>
-      <h1 class="hero__title">Designing products that earn trust.</h1>
-    </div>
-    <hr class="rule hero__rule" />
-    <p class="hero__intro">
-      Decision-support tools, oversight interfaces, and the occasional working
-      agent. The work is for moments where the wrong call has consequences,
-      and where the system has to be explainable to the person standing behind
-      the decision.
-    </p>
   </header>
+
+
+  <!-- ─── INTRO / ABOUT ────────────────────────────────────── -->
+  <section class="intro grid" id="top">
+    <div class="intro__body" id="about">
+      <p>
+        I’m a UX designer with a background in graphic and multimedia design. I design websites and apps, drawing on typography, layout, and motion to help people find what they need and see what to do next.</p>
+      <p>Outside of design, I host The Table, a philosophy café exploring ideas, perspectives, and the questions that shape how we live.</p>
+      
+    </div>
+  </section>
 
 
   <!-- ─── SELECTED WORK ────────────────────────────────────── -->
   <main id="work" class="work grid">
-    <div class="span-content">
-      <span class="eyebrow work__label">Selected Work</span>
-    </div>
+    <span class="eyebrow work__label">Selected Work</span>
 
-    <div class="work__grid">
-      
-      <!-- CAN-SIMPLAN -->
+    <div class="work__list">
+
       <a class="card" href="can-simplan.html">
         <div class="card__media">
-          <img src="img/JF_WEB_CANSIMPLANHero.png" alt="CAN-SIMPLAN — civic AI planning tool interface">
+          <img src="img/can-simplan-thumb.png" alt="CAN-SIMPLAN — civic AI planning tool interface" onerror="this.remove()">
         </div>
-        <span class="eyebrow eyebrow--soft card__tags">AI Tool · UX Design · Design Sprint</span>
-        <h2 class="card__title">CAN-SIMPLAN</h2>
-        <p class="card__body">In civic AI tools, accuracy isn't enough — the planner has to be able to explain the decision.</p>
+        <div class="card__text">
+
+          <h2 class="card__title">CAN-SIMPLAN</h2>
+          <p class="card__body">Designing an AI-assisted proposal review experience that helps municipal planners investigate risks, interpret simulation results, and document their decisions.</p>
+          <span class="eyebrow eyebrow--soft card__tags">UX Design · Civic Technology · AI</span>
+        </div>
       </a>
 
-      <!-- Check-In Agent -->
-      <a class="card" href="checkin-agent.html">
-        <div class="card__media">
-          <img src="img/JF_WEB_CHECKINAGENTHero.png" alt="The Check-In Agent — behavioural fintech agent interface">
-        </div>
-        <span class="eyebrow eyebrow--soft card__tags">AI Agent · Fintech · Behavioural Design</span>
-        <h2 class="card__title">The Check-In Agent</h2>
-        <p class="card__body">First-time investors panic-sell at the bottom. This agent watches for the moment, and stays silent until it's earned the right to interrupt.</p>
-      </a>
-
-      <!-- Clara -->
       <a class="card" href="clara-app.html">
         <div class="card__media">
-          <img src="img/JF_WEB_Clara_Hero.gif" alt="Clara — shared trip planning app with visible task ownership">
+          <img src="img/clara-thumb.png" alt="Clara — shared trip planning app with visible task ownership" onerror="this.remove()">
         </div>
-        <span class="eyebrow eyebrow--soft card__tags">UI/UX Design · iOS App Concept</span>
-        <h2 class="card__title">Clara</h2>
-        <p class="card__body">An unassigned task is just the original problem with a due date. Clara makes ownership impossible to miss.</p>
-      </a>
-
-      <!-- Conserva -->
-      <a class="card" href="conserva.html">
-        <div class="card__media">
-          <img src="img/JF_WEB_ConservaHero.png" alt="Conserva — premium food platform built system-first">
+        <div class="card__text">
+          <h2 class="card__title">Clara App</h2>
+          <p class="card__body">A collaborative travel planning app designed to distribute responsibilities and reduce the mental load of organizing group trips.</p>
+          <span class="eyebrow eyebrow--soft card__tags">UX Design · User Research · Mobile App</span>
         </div>
-        <span class="eyebrow eyebrow--soft card__tags">UI Design · Brand System</span>
-        <h2 class="card__title">Conserva</h2>
-        <p class="card__body">On a premium food platform, inconsistency reads as carelessness. Built system-first, tokens before components.</p>
-      </a>
-
-      <!-- Aurafact -->
-      <a class="card" href="aurafact.html">
-        <div class="card__media">
-          <img src="img/JF_WEB_AurafactHero.png" alt="Aurafact — spatial archive of environmental sound">
-        </div>
-        <span class="eyebrow eyebrow--soft card__tags">Product Design &amp; Development</span>
-        <h2 class="card__title">Aurafact</h2>
-        <p class="card__body">Environmental sound is a primary historical artifact — it just isn't kept. A spatial archive designed to change that.</p>
-      </a>
-
-
-      <!-- Gen AI -->
-      <a class="card" href="ai-creative.html">
-        <div class="card__media">
-          <img src="img/JF_WEB_GenerativeCampaignHero.png" alt="Generative AI campaigns — stills and motion art directed by Yaya Falanga">
-        </div>
-        <span class="eyebrow eyebrow--soft card__tags">AI Creative Direction · Stills &amp; Motion</span>
-        <h2 class="card__title">Generative AI</h2>
-        <p class="card__body">Self-initiated campaigns art directed from brief to final frame using Midjourney, Sora, and Grok Imagine.</p>
       </a>
 
     </div>
   </main>
 
 
-  <!-- ─── ABOUT ────────────────────────────────────────────── -->
-  <section id="about" class="about grid">
-    <hr class="rule about__rule" />
-    <span class="eyebrow about__label">About</span>
-    <div class="about__body">
-      <p>
-        I'm Jennifer Yaya, a UX designer based in Ottawa. I design AI products for
-        high-stakes contexts&mdash;decision-support tools, oversight interfaces, and
-        agents that have to know when to step back. My work sits at the layer
-        where AI meets human accountability, which means most of it is about
-        restraint: what the system shouldn't do, what it has to make legible,
-        and where the person is still the one who has to defend the call.
-      </p>
-      <p>
-        The through-line is structural clarity. Making uncertainty visible
-        instead of implied. Designing friction that prevents the wrong decision
-        instead of dressing up the right one. Treating accountability as a
-        load-bearing part of the interface, not a compliance footnote. The
-        contexts vary (civic AI, fintech, productivity) but the discipline is
-        the same.
-      </p>
-      <p>
-        I work fluently with AI as a build collaborator.
-        <a class="text-link" href="workmap.html">WorkMap</a> was developed
-        end-to-end in React.
-        <a class="text-link" href="checkin-agent.html">The Check-In Agent</a>
-        runs on a system-prompted Claude endpoint I designed and wrote. I think
-        out loud about the practice in
-        <a class="text-link" href="https://jenniferyayafalanga.substack.com/">Workingnotes</a>.
-        Outside of design, I host philosophy caf&eacute;s, haunt bookshops, and think
-        about sunny beach days more than is probably warranted.
-      </p>
-    </div>
+  <!-- ─── OTHER PROJECTS ───────────────────────────────────── -->
+  <section class="other grid" aria-labelledby="otherLabel">
+    <span class="eyebrow other__label" id="otherLabel">Other Works</span>
+    <ul class="other__list">
+      <li><a href="uottawa.html">uOttawa</a><span class="other__meta">Digital Experience · Visual Systems · Motion Design</span></li>
+      <li><a href="https://jenniferyaya.github.io/aura-fact/">Aurafact</a><span class="other__meta">Brand Identity · Visual Design</span></li>
+    </ul>
   </section>
 
 
@@ -529,17 +478,73 @@
         </div>
       </div>
 
-      <div class="footer__pages">
-        <h3>Pages</h3>
-        <div class="footer__pages-links">
-          <a href="#work">Work</a>
-          <a href="archives.html">Archive</a>
-          <a href="#about">About</a>
-        </div>
-      </div>
-
     </div>
   </footer>
+
+
+
+  <script>
+  (() => {
+    const root    = document.documentElement;
+    const header  = document.getElementById('siteHeader');
+    const about   = document.getElementById('about');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile  = window.matchMedia('(max-width: 720px)');
+
+    /* 1 ── Logo: snap between states. Shrinks once you've scrolled a
+       little; grows back only when you're back at the very top. The
+       gap between the two thresholds stops it flickering. */
+    const SHRINK_AT = 24;
+    const GROW_AT   = 4;
+
+    /* 2 ── About: fade + rise, scroll-linked. Fully gone after
+       --about-fade-distance px of scrolling. */
+    let fadeEnd = 1;
+
+    function measure() {
+      const d = parseFloat(getComputedStyle(root).getPropertyValue('--about-fade-distance'));
+      fadeEnd = Math.max(1, d || 180);
+    }
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const y = window.scrollY;
+
+      // Phones: no logo animation, about text scrolls normally
+      if (mobile.matches) {
+        header.classList.remove('is-condensed');
+        about.style.opacity = '';
+        about.style.transform = '';
+        return;
+      }
+
+      if (y > SHRINK_AT)    header.classList.add('is-condensed');
+      else if (y <= GROW_AT) header.classList.remove('is-condensed');
+
+      if (reduced.matches) {
+        about.style.opacity = '';
+        about.style.transform = '';
+        return;
+      }
+      const p = Math.min(Math.max(y / fadeEnd, 0), 1);
+      const travel = parseFloat(getComputedStyle(root).getPropertyValue('--about-travel')) || 0;
+      about.style.opacity   = (1 - p).toFixed(3);
+      about.style.transform = `translate3d(0, ${(-travel * p).toFixed(1)}px, 0)`;
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+
+    measure();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { measure(); update(); });
+    window.addEventListener('load',   () => { measure(); update(); });
+    if (document.fonts) document.fonts.ready.then(() => { measure(); update(); });
+
+  })();
+  </script>
 
 </body>
 </html>
