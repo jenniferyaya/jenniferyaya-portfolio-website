@@ -1,806 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clara — Jennifer Yaya Falanga</title>
-  <meta name="description" content="Clara is a UX design case study exploring how shared task ownership and visible progress can make group travel planning more collaborative and less stressful." />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clara App — Jennifer Yaya Falanga</title>
+  <meta name="description" content="Clara App case study: making group trip responsibilities visible through research and usability testing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23121212%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23faf9f7%22%3EY%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preload" href="fonts/GT-Pressura-Mono-Text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/rwl3qku.css">
-
-  <style>
-    /* ══════════════════════════════════════════════
-       Yaya Falanga — Portfolio
-       PROJECT PAGE — Clara (built from template v1)
-       Order: header → hero image → title → intro →
-       metadata → sections / images → other projects
-       → footer. Components are marked with
-       ─── COMPONENT ─── comments in the markup; copy,
-       reorder or delete them per project.
-       ══════════════════════════════════════════════ */
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    /* ─── Self-hosted fonts ────────────────────────────────── */
-    @font-face {
-      font-family: "GT Pressura Mono";
-      src: url("fonts/GT-Pressura-Mono-Text.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    /* ─── Design Tokens ────────────────────────────────────── */
-    :root {
-      --bg:        #faf9f7;
-      --ink:       #121212;
-      --highlight: #CAA3A3;   /* Decorative only — fails WCAG as text on --bg */
-      --muted:     #806767;   /* AA-safe secondary text on --bg, 5.14:1 */
-      --bone:      #FEFEFE;
-      --placeholder:#ebebeb;
-
-      --font-display: "area-extended", "Helvetica Neue", Arial, sans-serif;
-      --font-body:    "area-normal", "Helvetica Neue", Arial, sans-serif;
-      --font-mono:    "GT Pressura Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-      --margin: 80px;
-      --gutter: 16px;
-
-      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-      /* Header — matches the homepage's condensed state */
-      --logo-sm: 1.75rem;
-      --logo-lh: 1.1;
-      --header-pad-sm: 1.5rem;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img, video { display: block; max-width: 100%; }
-
-    ::selection { background: var(--ink); color: var(--bone); }
-
-    /* ─── Grid scaffold ────────────────────────────────────── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--gutter);
-      padding-inline: var(--margin);
-    }
-    .span-content { grid-column: 2 / 12; }   /* full content width   */
-    .span-read    { grid-column: 2 / 10; }   /* body text            */
-    .span-narrow  { grid-column: 2 / 8;  }   /* intro / short column */
-
-    /* ─── Shared text styles ───────────────────────────────── */
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .eyebrow--soft { color: var(--muted); }
-
-    hr.rule { border: none; border-top: 1px solid var(--highlight); }
-
-    /* ─── Header (fixed, always condensed, no background) ──── */
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      background: transparent;
-      padding-block: var(--header-pad-sm);
-    }
-    .site-header__inner {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-    .site-header__logo {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: var(--logo-sm);
-      line-height: var(--logo-lh);
-      letter-spacing: 0.005em;
-      white-space: nowrap;
-    }
-    .site-header__nav {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      transition: color var(--transition);
-    }
-    .site-header__nav:hover { color: var(--muted); }
-    .site-header__mlink { display: none; }
-
-    /* ─── Media (shared) ───────────────────────────────────── */
-    .media {
-      position: relative;
-      overflow: hidden;
-      background: var(--placeholder);
-    }
-    .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
-    .media--wide     { aspect-ratio: 5 / 3; }
-    .media--portrait { aspect-ratio: 5 / 6; }
-    .media--embed    { aspect-ratio: 16 / 9; }   /* Figma / video embeds */
-    .media iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .caption {
-      margin-top: 0.85rem;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      color: var(--muted);
-      max-width: 60ch;
-    }
-
-    /* ─── HERO IMAGE ───────────────────────────────────────── */
-    .hero {
-      padding-top: calc(var(--header-pad-sm) * 2 + var(--logo-sm) * var(--logo-lh) + 2.5rem);
-    }
-
-    /* ─── TITLE ────────────────────────────────────────────── */
-    .title { padding-top: 3.5rem; }
-    .title__tags { display: block; margin-bottom: 0.5rem; }
-    .title__h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.75rem, 3vw, 4.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: 0.005em;
-    }
-
-    /* ─── INTRO ────────────────────────────────────────────── */
-    .intro { padding-top: 1.5rem; }
-    .intro__tagline {
-      font-family: var(--font-display);
-      font-size: clamp(1.375rem, 1.9vw, 1.75rem);
-      font-weight: 400;
-      line-height: 1.25;
-      margin-bottom: 1.25rem;
-    }
-    .intro__body p + p { margin-top: 1.1rem; }
-
-    .btn {
-      display: inline-block;
-      margin-top: 2rem;
-      padding: 0.8rem 1.25rem;
-      border: 1px solid var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background var(--transition), color var(--transition);
-    }
-    .btn:hover { background: var(--ink); color: var(--bone); }
-
-    /* ─── METADATA ─────────────────────────────────────────── */
-    .meta { padding-top: 1.5rem; }
-    .meta__row {
-      grid-column: 2 / 12;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);   /* one column per item */
-      column-gap: var(--gutter);
-    }
-    .meta__label { display: block; margin-bottom: 0.4rem; font-size: 0.75rem; }
-    .meta__value { font-size: 0.9375rem; line-height: 1.5; padding-right: 1.5rem; }
-
-    /* ─── SECTION (label + heading + body) ─────────────────── */
-    .section { padding-top: 5rem; }
-    .section__label { display: block; margin-bottom: 0.75rem; }
-    .section__heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 1.2vw, 2rem);
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 0.5rem;
-    }
-    .section__body { font-size: 1.0925rem; }
-    .section__body p + p { margin-top: 1.3rem; }
-    .section__body strong { font-weight: 700; }
-    .section__body ul {
-      margin-top: 1.3rem;
-      padding-left: 1.25rem;          /* room for the bullets inside the column */
-    }
-    .section__body li + li { margin-top: 0.4rem; }
-    .section__body ul + p { margin-top: 1.3rem; }
-    .section__body li::marker { color: var(--muted); }
-    .space-after { margin-bottom: 2.25rem; }
-    .section__body + .section__heading { margin-top: 2.25rem; }  /* spacing between stacked decisions */
-
-    /* ─── QUOTE (persona / pull quote) ─────────────────────── */
-    .quote { margin-top: 2rem; }
-    .quote blockquote p {
-      font-family: var(--font-display);
-      font-size: clamp(1.375rem, 1.9vw, 1.75rem);
-      line-height: 1.25;
-    }
-    .quote figcaption {
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    /* ─── SOURCES ──────────────────────────────────────────── */
-    .sources { padding-top: 3rem; }
-    .sources__label { display: block; margin-bottom: 0.6rem; font-size: 0.75rem; }
-    .sources__list { list-style: none; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
-    .sources__list li + li { margin-top: 0.25rem; }
-
-    /* ─── FULL-WIDTH IMAGE ─────────────────────────────────── */
-    .figure { padding-top: 7rem; }
-    .figure--tight { padding-top: 3.5rem; }
-
-    /* ─── IMAGE PAIR ───────────────────────────────────────── */
-    .pair {
-      grid-column: 2 / 12;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--gutter);
-      row-gap: 2.5rem;
-    }
-
-    /* ─── COMPARISON (Instinct / Reframe) ──────────────────── */
-    .compare {
-      grid-column: 2 / 12;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-top: 3.5rem;
-    }
-    .compare__cell { padding: 1.5rem 1.75rem 1.75rem; }
-    .compare__cell--before { border: 1px solid var(--ink); }
-    .compare__cell--after  { background: var(--ink); color: var(--bone); }
-    .compare__label { display: block; margin-bottom: 0.75rem; font-size: 0.75rem; }
-    .compare__cell--after .compare__label { color: var(--highlight); }
-    .compare__text { font-size: 1.125rem; line-height: 1.4; }
-
-    /* ─── OTHER PROJECTS ───────────────────────────────────── */
-    .others { padding-block: 9rem 9rem; }
-    .others__label { grid-column: 1 / 13; text-align: center; margin-bottom: 3.5rem; }
-    .others__list {
-      grid-column: 1 / 13;
-      justify-self: center;
-      display: grid;
-      grid-template-columns: repeat(3, 13.25rem);
-      column-gap: var(--gutter);
-      list-style: none;
-    }
-    .others__card .media { aspect-ratio: 3 / 4; margin-bottom: 1rem; }
-    .others__card .media img { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-    .others__card:hover .media img { transform: scale(1.035); }
-    .others__name { transition: color var(--transition); }
-    .others__card:hover .others__name { color: var(--muted); }
-
-    /* ─── Footer (same as homepage) ────────────────────────── */
-    .footer {
-      background: var(--placeholder);
-      color: var(--ink);
-      padding-block: 6.5rem 4.5rem;
-    }
-    .footer__inner {
-      grid-column: 2 / 12;                      /* same columns as page content */
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      column-gap: var(--gutter);
-      row-gap: 5rem;
-    }
-    .footer__chat { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: space-between; }
-    .footer__chat-line {
-      font-size: 0.875rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .footer__social { display: inline-flex; }
-    .footer__socials { display: flex; gap: 1rem; align-self: flex-start; }
-    .footer__social svg { width: 20px; height: 20px; }
-    .footer__contact { grid-column: 7 / 11; }
-    .footer__contact {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .footer h3 {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 700;
-      margin-bottom: 2.75rem;
-    }
-    .footer__fields { display: flex; gap: 3rem; flex-wrap: wrap; }
-    .footer__field-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
-    }
-    .footer__field-value {
-      font-size: 0.9375rem;
-      font-weight: 400;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .footer a.footer__field-value:hover { opacity: 0.7; }
-    .footer a { transition: opacity var(--transition); }
-    .copy-btn {
-      background: none;
-      border: none;
-      color: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      padding: 0;
-      transition: opacity var(--transition);
-    }
-    .copy-btn:hover { opacity: 0.7; }
-    .copy-btn svg { width: 14px; height: 14px; }
-
-    /* ─── Focus visibility ─────────────────────────────────── */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-
-    /* ─── Responsive ───────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      :root { --margin: 48px; }
-      .span-content, .span-read, .meta__row, .pair, .compare { grid-column: 1 / 13; }
-      .span-narrow { grid-column: 1 / 10; }
-      .meta__row { grid-template-columns: repeat(2, 1fr); row-gap: 1.5rem; }
-      .footer__inner { grid-column: 1 / 13; grid-template-columns: repeat(12, 1fr); }
-      .footer__chat { grid-column: 1 / 6; }
-      .footer__contact { grid-column: 7 / 13; }
-    }
-
-    @media (max-width: 720px) {
-      /* Mobile header: Work · name · About, solid bar, no animation */
-      .site-header,
-      .site-header.is-condensed {
-        background: var(--bg);
-        padding-block: 1rem;
-        transition: none;
-      }
-      .site-header__inner {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: baseline;
-        gap: 0.75rem;
-      }
-      .site-header__logo,
-      .site-header.is-condensed .site-header__logo {
-        font-size: clamp(0.8125rem, 3.9vw, 1rem);  /* Area Extended runs wide — keeps it on one line on small phones */
-        line-height: 1.3;
-        white-space: nowrap;
-        text-align: center;
-        transition: none;
-      }
-      .site-header__nav { display: none; }
-      .site-header__mlink {
-        display: block;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-      }
-      .site-header__mlink--left  { justify-self: start; }
-      .site-header__mlink--right { justify-self: end; }
-      :root { --margin: 24px; }
-      body { font-size: 1.0625rem; }
-      .hero { padding-top: calc(2rem + 1.3rem + 1.5rem); }
-      .span-narrow { grid-column: 1 / 13; }
-      .meta__row { grid-template-columns: 1fr; row-gap: 1.5rem; }
-      .section, .figure { padding-top: 4.5rem; }
-      .pair, .compare { grid-template-columns: 1fr; }
-      .others { padding-block: 5.5rem; }
-      .others__list { grid-template-columns: repeat(3, 1fr); justify-self: stretch; }
-      .others__name { font-size: 0.75rem; }
-      .footer__chat, .footer__contact { grid-column: 1 / 13; }
-      .footer__inner { row-gap: 3.5rem; }
-      .footer__socials { margin-top: 2rem; }
-      .footer h3 { margin-bottom: 1.5rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ─── HEADER ───────────────────────────────────────────── -->
-  <header class="site-header grid">
+  <header class="site-header grid" id="siteHeader">
     <div class="site-header__inner span-content">
-      <a href="index.html#work" class="site-header__mlink site-header__mlink--left">Work</a>
-      <a href="index.html" class="site-header__logo" aria-label="Jennifer Yaya Falanga — home">Jennifer Yaya Falanga</a>
-      <a href="index.html#work" class="site-header__nav">Projects</a>
-      <a href="index.html#top" class="site-header__mlink site-header__mlink--right">About</a>
+      <a href="index.html" class="site-header__logo">Jennifer Yaya Falanga</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#work" class="site-nav__link" aria-current="page">Work</a>
+        <a href="index.html#about" class="site-nav__link">About</a>
+        <a href="#contact" class="site-nav__link">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
-    <!-- ─── HERO IMAGE (5:3) ──────────────────────────────────── -->
-    <div class="hero grid">
-      <div class="media media--wide span-content">
-        <img src="img/clara-thumb.png" alt="Clara — shared trip planning dashboard" onerror="this.remove()">
+    <!-- ─── HERO IMAGE ────────────────────────────────────────── -->
+    <section class="case-hero grid">
+      <div class="span-content">
+        <div class="case-breadcrumb">
+          <a href="index.html#work" class="case-breadcrumb__link"><span aria-hidden="true">&larr;</span> Back to all work</a>
+        </div>
+        <div class="media media--wide">
+          <img src="img/clara-thumb.png" alt="Clara mobile app screens showing trip creation, shared task lists, and active group trips">
+        </div>
       </div>
-    </div>
-
+    </section>
 
     <!-- ─── TITLE ─────────────────────────────────────────────── -->
     <header class="title grid">
       <div class="span-content">
         <span class="eyebrow eyebrow--soft title__tags">UX Design · User Research · Mobile App</span>
-        <h1 class="title__h1">Clara App</h1>
+        <h1 class="title__h1">Clara App: Making Group Trip Responsibilities Visible</h1>
       </div>
     </header>
 
-
-    <!-- ─── METADATA ──────────────────────────────────────────── -->
+    <!-- ─── META ROWS ─────────────────────────────────────────── -->
     <section class="meta grid" aria-label="Project details">
-      <dl class="meta__row">
-        <div>
+      <dl class="span-content">
+        <div class="meta__row">
           <dt class="eyebrow eyebrow--soft meta__label">Role</dt>
-          <dd class="meta__value">Sole UX Designer</dd>
+          <dd class="meta__value">Solo UX Researcher &amp; Designer</dd>
         </div>
-        <div>
+        <div class="meta__row">
           <dt class="eyebrow eyebrow--soft meta__label">Timeline</dt>
-          <dd class="meta__value">Four-day design sprint</dd>
+          <dd class="meta__value">8 weeks</dd>
         </div>
-        <div>
-          <dt class="eyebrow eyebrow--soft meta__label">Responsibilities</dt>
-          <dd class="meta__value">Secondary research, information architecture, interaction design, UI design and rapid prototyping</dd>
+        <div class="meta__row">
+          <dt class="eyebrow eyebrow--soft meta__label">Methods</dt>
+          <dd class="meta__value">5 Interviews, 2 Test Rounds</dd>
         </div>
-        <div>
+        <div class="meta__row">
           <dt class="eyebrow eyebrow--soft meta__label">Deliverable</dt>
-          <dd class="meta__value">Interactive Figma prototype</dd>
+          <dd class="meta__value">Mid-Fidelity Figma Prototype</dd>
         </div>
       </dl>
     </section>
 
-    <!-- ─── INTRO (tagline + short column + button) ───────────── -->
-    <section class="intro grid">
+    <nav class="jump-nav grid" aria-label="Case study sections">
+      <div class="jump-nav__inner">
+        <span class="jump-nav__label">Jump to:</span>
+        <a class="jump-nav__link" href="#overview">TL;DR</a>
+        <a class="jump-nav__link" href="#research">Research</a>
+        <a class="jump-nav__link" href="#scoping">Scoping &amp; IA</a>
+        <a class="jump-nav__link" href="#decisions">Key Decisions</a>
+        <a class="jump-nav__link" href="#testing">Usability Testing</a>
+        <a class="jump-nav__link" href="#outcome">Outcome &amp; Next Steps</a>
+      </div>
+    </nav>
+
+    <!-- ─── TL;DR ────────────────────────────────────────────── -->
+    <section class="case-intro grid" id="overview">
       <div class="span-narrow">
-        <div class="intro__body">
-          <p>A collaborative travel planning app designed to distribute responsibilities, make progress visible, and reduce the mental load of organizing a 
-          group trip.</p>
+        <div class="case-intro__body">
+          <p><strong>TL;DR:</strong> Over eight weeks, I researched why group trips so often stall in the group chat and designed Clara, a collaborative planning workspace built around explicit task ownership and shared progress visibility. Two rounds of moderated usability testing exposed confusing trip-state labels, which I renamed in the second iteration, along with clearer action labels and a conventional home icon. Real-world effectiveness in reducing organizer workload remains a hypothesis to validate with live groups.</p>
         </div>
-        <a class="btn" href="https://www.figma.com/proto/uioFI6Nc8eI4erJjSbesAN/Clara-App?node-id=1636-2112&p=f&t=X13s2CJ1j44Yuj0I-1&scaling=scale-down&content-scaling=fixed&page-id=1636%3A2089&starting-point-node-id=1636%3A2112&show-proto-sidebar=1" target="_blank" rel="noopener">Explore interactive prototype</a>
+        <div class="case-intro__actions">
+          <a class="btn" href="https://www.figma.com/proto/uioFI6Nc8eI4erJjSbesAN/Clara-App?node-id=1636-2112&p=f&t=X13s2CJ1j44Yuj0I-1&scaling=scale-down&content-scaling=fixed&page-id=1636%3A2089&starting-point-node-id=1636%3A2112&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Open Figma prototype <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
       </div>
     </section>
 
-
-    <!-- ─── SECTION ───────────────────────────────────────────── -->
-    <section class="section grid">
+    <!-- ─── 01 · RESEARCH INSIGHT & PROBLEM REFRAME ──────────── -->
+    <section class="section grid" id="research">
       <div class="span-read">
-        <span class="eyebrow section__label">Brief</span>
-        <h2 class="section__heading">Making group travel easier</h2>
+        <span class="eyebrow section__label">01 · Research Insight &amp; Problem Reframe</span>
+        <h2 class="section__heading">The bottleneck wasn’t scattered links—it was coordinating people</h2>
         <div class="section__body">
-          <p>As part of a human-centred design project, I was challenged to design a mobile experience that makes group travel planning easier, more collaborative, and less stressful.</p>
-          <p>I began with a familiar observation: friends often discuss travelling together, yet those plans rarely make it out of the group chat.</p>
-          <p class="space-after">I wanted to understand what happens between the initial excitement of planning a trip and actually making it happen.</p>
+          <p>I interviewed five people with recent experience planning trips with friends, partners, or family, exploring their tools, decision habits, budgets, and friction points. Synthesizing the interviews surfaced four recurring patterns: information scattered across apps, one person defaulting into the organizer role, decision fatigue across differing budgets and styles, and a strong underlying desire for shared time together.</p>
+          <p>That synthesis reframed the problem. Fragmented tools were only a symptom; the deeper issue was invisible coordination work. Mapping the organizer’s journey across six stages (through my persona, Maya) showed excitement gradually giving way to frustration during organization and decision-making. That gave me a focused design question: <em>How might we help groups share trip-planning responsibilities without relying on one person to keep everyone on track?</em></p>
         </div>
       </div>
     </section>
 
-
-    <!-- ─── SECTION ───────────────────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">Discovery</span>
-        <h2 class="section__heading">Understanding the work behind a group trip</h2>
-        <div class="section__body">
-          <p>I conducted five interviews and collected one survey response from people with experience planning trips with friends, partners, or family.</p>
-          <p>I explored their planning habits, preferred tools, decision-making processes, financial arrangements, and emotional experiences.</p>
-          <p>Through affinity mapping, I identified four recurring themes:</p>
-          <p><strong>Many tools:</strong> Planning information was scattered across messaging apps, spreadsheets, booking platforms, and personal notes.</p>
-          <p><strong>One organizer:</strong> Planning responsibilities frequently fell to the person who initiated the trip or took the lead.</p>
-          <p><strong>Decision fatigue:</strong> Differing preferences, budgets, and travel styles made reaching decisions more demanding.</p>
-          <p><strong>Desire for connection:</strong> Participants valued shared experiences and spending time together, despite the challenges of organizing a trip.</p>
-          <p class="space-after">What stood out to me was that the problem extended beyond fragmented information. It was also about the effort required to coordinate people.</p>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
     <figure class="figure grid">
       <div class="span-content">
         <div class="media media--wide">
-          <img src="img/clara-figure-01.png" alt="" onerror="this.remove()">
+          <img src="img/clara-figure-01.png" alt="Research breakdown showing invisible coordination tasks in group trip planning">
         </div>
       </div>
     </figure>
 
-
-    <!-- ─── SECTION ───────────────────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">UNDERSTANDING THE USER</span>
-        <h2 class="section__heading">Meet Maya, the social organizer</h2>
-        <div class="section__body">
-          <p>I synthesized my research into a persona representing the person who frequently takes the lead in group travel planning.</p>
-          <p>Maya enjoys travelling with friends, but often finds herself initiating conversations, researching options, tracking bookings, and following up with others.</p>
-          <p>I mapped her experience across six stages, from initial inspiration to the trip itself.</p>
-          <p>The journey highlighted how excitement could gradually give way to frustration as planning became more demanding, particularly during organization and decision-making.</p>
-          <p>This helped me identify where a digital experience could intervene before the organizer became overwhelmed.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
     <figure class="figure grid">
       <div class="span-content">
         <div class="media media--wide">
-          <img src="img/clara-persona.png" alt="" onerror="this.remove()">
+          <img src="img/clara-persona.png" alt="Persona for Maya, the social organizer who usually absorbs group trip coordination">
         </div>
       </div>
     </figure>
 
-    <!-- ─── SECTION ───────────────────────────────────────────── -->
-    <section class="section grid">
+    <!-- ─── 02 · SCOPING DECISION & INFORMATION ARCHITECTURE ─── -->
+    <section class="section grid" id="scoping">
       <div class="span-read">
-        <span class="eyebrow section__label">Problem</span>
-        <h2 class="section__heading">Everyone is going, who's doing the planning?</h2>
+        <span class="eyebrow section__label">02 · Scoping Decision &amp; Information Architecture</span>
+        <h2 class="section__heading">Prioritizing task ownership over an all-in-one travel app</h2>
         <div class="section__body">
-          <p>Group travel is a shared experience, but the work required to organize it is not always shared equally.</p>
-          <p>My research suggested that unclear responsibilities and fragmented communication could leave one person managing both the logistics and the people involved.</p>
-          <p><strong>The design challenge:</strong> How might we help groups share the responsibilities of planning a trip without relying on one person to keep everyone on track?</p>
+          <p>From my research, I wrote 24 user stories spanning four areas: shared planning and decision-making, communication, budgeting, and reflection. Building an all-in-one travel platform in eight weeks would have produced shallow features across the board. Instead, I deliberately scoped Clara to <strong>shared task ownership</strong>: whether a group is tracking expenses, booking lodging, or choosing meals, nothing moves forward until someone owns the task.</p>
+          <p>Starting with hand-drawn sketches, I organized each trip as a shared workspace grouped into familiar categories—transportation, accommodation, meals, and activities—and mapped the task lifecycle from creation and assignment to completion. Rather than structuring the workspace around individual group members, I grouped related planning activities together, making task ownership visible without fragmenting the shared planning experience.</span></p>
         </div>
       </div>
     </section>
 
-    <!-- ─── SECTION + COMPARISON ──────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label"> Ideation and prioritization</span>
-        <h2 class="section__heading">I translated my research findings into 24 user stories across four epics:</h2>
-        <div class="section__body">
-          <ul>
-            <li>Shared planning and decision-making</li>
-            <li>Communication and collaboration</li>
-            <li>Budgeting and transparency</li>
-            <li>Emotional engagement and reflection</li>
-          </ul>
-          <p>Rather than designing an all-in-one travel platform, I prioritized shared planning, specifically task ownership.</p>
-          <p>Expense tracking, accommodation bookings, and activity planning all require someone to see a responsibility through to completion.</p>
-          <p class="space-after">My design focus was the transition between simulation and recommendation. I designed a planner review experience where users could examine results, investigate risks, adjust assumptions, and document their reasoning before generating a council-ready report. I chose to focus on making that ownership explicit, with the aim of preventing tasks from being overlooked and reducing the need for repeated follow-ups.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── DESIGN EXPLORATION ──────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">Design exploration</span>
-        <h2 class="section__heading">Working from technical requirements to high fidelity</h2>
-        <div class="section__body">
-          <p>I developed hand-drawn sketches to explore how trips, planning categories, tasks, and group members could relate to one another.</p>
-          <p>I organized each trip around a shared workspace, grouping responsibilities into familiar categories such as transportation, accommodation, meals, and activities. I then mapped the lifecycle of a planning task, from creation and assignment through to completion.</p>
-          <p class="space-after">Beyond the primary flow, I considered incomplete task details, unaccepted assignments, reassignment, and outstanding responsibilities. These explorations informed the structure of my interactive Figma prototype.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── FULL-WIDTH IMAGE + CAPTION ────────────────────────── -->
     <figure class="figure grid">
       <div class="span-content">
         <div class="media media--wide">
-          <img src="img/clara-ideation.png" alt="" onerror="this.remove()">
+          <img src="img/clara-ideation.png" alt="Hand-drawn ideation sketches mapping trip workspaces, categories, and task lifecycles">
         </div>
       </div>
     </figure>
 
-    <!-- ─── DESIGN SOLUTION ──────────────────────────────── -->
-    <section class="section grid">
+    <!-- ─── 03 · CORE INTERACTION DECISIONS & SCOPE CUTS ─────── -->
+    <section class="section grid" id="decisions">
       <div class="span-read">
-        <span class="eyebrow section__label">The solution</span>
-        <h2 class="section__heading">Shared visibility, individual responsibility</h2>
-        <div class="section__body">
-          <p class="space-after">Clara is a collaborative planning workspace that helps travellers organize a trip, distribute responsibilities, and understand collective progress.</p>
+        <span class="eyebrow section__label">03 · Core Interaction Decisions &amp; Deliberate Scope Cuts</span>
+        <h2 class="section__heading">Shared visibility, explicit ownership, and honest v1 boundaries</h2>
+        <div class="decision-list">
+          <div class="decision-item">
+            <span class="decision-item__num">Decision 01</span>
+            <h3 class="decision-item__title">Assigned owners instead of a shared checklist</h3>
+            <div class="section__body">
+              <p><strong>Problem:</strong> A shared checklist shows what needs doing, but still leaves everyone assuming someone else will handle it. <strong>Choice:</strong> Every planning task pairs with a named group member so accountability is unambiguous. <strong>Trade-off:</strong> Direct assignment clarifies ownership fast, but risks keeping the organizer in the role of assigning work—a limitation I examine directly in Section 05. Every planning task is paired with a named group member. Direct assignment establishes clear ownership without relying solely on voluntary participation, which could leave essential tasks unclaimed.</span></p>
+            </div>
+          </div>
+          <div class="decision-item">
+            <span class="decision-item__num">Decision 02</span>
+            <h3 class="decision-item__title">Progress indicators built into the workspace</h3>
+            <div class="section__body">
+              <p><strong>Problem:</strong> Without a shared view of progress, people search through conversations or ask for updates. <strong>Choice:</strong> I surfaced assigned owners and completion states directly inside each trip category so anyone can see what is done and what is still open without sending a follow-up message.</p>
+            </div>
+          </div>
+          <div class="decision-item">
+            <span class="decision-item__num">Scope Cut</span>
+            <h3 class="decision-item__title">Edge cases mapped for v2, not built in v1</h3>
+            <div class="section__body">
+              <p>During task-flow mapping, I identified critical real-world edge cases: incomplete task details, unaccepted assignments, reassignment, and automated reminders. I explored these states in my task flow, but they were not fully built in the prototype. The initial prototype focused on the primary planning flow, leaving more complex collaborative interactions for subsequent design and validation.</span></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── EMBEDDED PROTOTYPE (16:9) + CAPTION ───────────────── -->
     <figure class="figure grid">
       <div class="span-content">
         <div class="media media--embed">
           <iframe
             src="https://embed.figma.com/proto/uioFI6Nc8eI4erJjSbesAN/Clara-App?node-id=61-15&p=f&scaling=scale-down&content-scaling=fixed&page-id=53%3A2&starting-point-node-id=61%3A15&embed-host=share"
-            title="Clara interactive Figma prototype"
+            title="Clara App initial mid-fidelity Figma prototype"
             loading="lazy"
             allowfullscreen></iframe>
         </div>
-        <figcaption class="caption">First iteration of the Clara Figma prototype.</figcaption>
+        <figcaption class="caption">Initial mid-fidelity prototype tested in Round 1.</figcaption>
       </div>
     </figure>
 
-    <!-- ─── SECTION ───────────────────────────────────────────── -->
-    <section class="section grid">
+    <!-- ─── 04 · USABILITY TESTING & EVIDENCE-LED ITERATION ──── -->
+    <section class="section grid" id="testing">
       <div class="span-read">
-        <span class="eyebrow section__label">Decisions</span>
-        <h2 class="section__heading">01. Making ownership explicit</h2>
+        <span class="eyebrow section__label">04 · Usability Testing &amp; Evidence-Led Iteration</span>
+        <h2 class="section__heading">Prioritizing familiar conventions over thematic cleverness</h2>
         <div class="section__body">
-          <p>A shared checklist communicates what needs to be done, but not necessarily who is responsible for doing it.</p>
-          <p>I designed the task management experience around individual ownership, allowing responsibilities to be assigned to specific group members.</p>
-        </div>
-
-        <h2 class="section__heading">02. Making progress visible</h2>
-        <div class="section__body">
-          <p>I incorporated assigned members and completion indicators into the shared workspace so that travellers could identify completed and outstanding responsibilities without searching through conversations or requesting updates.</p>
-        </div>
-
-        <h2 class="section__heading">03. Designing for changing plans</h2>
-        <div class="section__body">
-          <p>I explored task acceptance, reassignment, and automated reminders within my task flow to account for situations where responsibilities change or remain incomplete.</p>
-          <p>While these interactions were not fully developed in the prototype, they informed my understanding of what a more complete collaborative experience would require.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ─── SECTION (Usability testing) ─────────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">Usability testing</span>
-        <h2 class="section__heading">Testing my assumptions</h2>
-        <div class="section__body">
-          <p>I conducted two rounds of usability testing with two participants using a moderated, think-aloud approach.</p>
-          <p>Participants were asked to imagine planning a weekend trip with friends and complete three core tasks: explore the dashboard, create a trip, and add a planning task.</p>
-          <p>I focused on navigation clarity, form comprehension, and alignment with users' expectations.</p>
-          <p>Testing surfaced three areas for improvement:</p>
-          <p><strong>Ambiguous trip states:</strong> Participants expressed confusion about the distinction between current trips, trips being planned, and drafts.</p>
-          <p><strong>Destination flexibility:</strong> Feedback suggested that users expected to be able to add multiple destinations to a trip.</p>
-          <p><strong>Member invitations:</strong> The process for inviting people who already had a Clara account was unclear.</p>
-          <p class="space-after">I used a design prioritization matrix to organize the identified usability issues and consider opportunities for improvement.</p>
+          <p>I ran two rounds of moderated, think-aloud usability testing 2 participants total across both rounds, asking testers to explore the dashboard, create a weekend trip, and add a planning task. Testing surfaced three issues, which I organized in a design prioritization matrix:</p>
+          <ul>
+            <li><strong>Ambiguous trip states (Fixed):</strong> Participants were confused by the difference between <em>Current</em>, <em>Planning</em>, and drafts. I renamed the states to <strong>Active</strong> and <strong>Upcoming</strong> and tightened contextual action labels.</li>
+            <li><strong>Related refinement:</strong> In the same iteration I replaced the luggage icon in the bottom navigation with a conventional <strong>Home</strong> icon, choosing familiar patterns over travel-themed decoration.</li>
+            <li><strong>Multi-destination trips &amp; existing-member invites (Deferred):</strong> Participants expected to add multiple destinations and a clearer way to invite people who already had Clara accounts. Both were logged for the next iteration rather than rushed into v1.</li>
+          </ul>
+          <p>The initial prototype focused on establishing the core planning experience: navigating the dashboard, creating a trip, and assigning tasks. Assignment acceptance, reassignment, and automated reminders were mapped but remained outside the prototype's scope, requiring further design and usability testing.></p>
         </div>
       </div>
     </section>
 
-
-    <!-- ─── SECTION (Iteration) ─────────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">Iteration</span>
-        <h2 class="section__heading">Prioritizing clarity over convention-breaking</h2>
-        <div class="section__body">
-          <p>To address confusion around the dashboard, I revised the navigation terminology from “Current” and “Planning” to “Active” and “Upcoming,” aiming to establish a clearer distinction between trip states.</p>
-          <p>I also refined contextual action labels and replaced the luggage icon in the bottom navigation with a conventional home icon. These changes prioritized familiar language and recognizable interaction patterns over thematic iconography.</p>
-          <p>Multi-destination planning and member onboarding remained opportunities for further exploration.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── EMBEDDED PROTOTYPE (16:9) + CAPTION ───────────────── -->
     <figure class="figure grid">
       <div class="span-content">
         <div class="media media--embed">
           <iframe
             src="https://embed.figma.com/proto/uioFI6Nc8eI4erJjSbesAN/Clara-App?node-id=1636-2813&p=f&scaling=scale-down&content-scaling=fixed&page-id=1636%3A2089&starting-point-node-id=1636%3A2112&embed-host=share"
-            title="Clara interactive Figma prototype"
+            title="Clara App revised mid-fidelity Figma prototype"
             loading="lazy"
             allowfullscreen></iframe>
         </div>
-        <figcaption class="caption">Second iteration of the Clara Figma prototype.</figcaption>
+        <figcaption class="caption">Revised mid-fidelity prototype reflecting Active/Upcoming labels and updated navigation.</figcaption>
       </div>
     </figure>
 
-    <!-- ─── SECTION (Outcome) ─────────────────────────────────── -->
-    <section class="section grid">
+    <!-- ─── 05 · OUTCOME, LIMITATIONS & WHAT I'D VALIDATE NEXT ─ -->
+    <section class="section grid" id="outcome">
       <div class="span-read">
-        <span class="eyebrow section__label">Outcome</span>
-        <h2 class="section__heading">A foundation for collaborative travel planning</h2>
+        <span class="eyebrow section__label">05 · Outcome, Limitations &amp; What I’d Validate Next</span>
+        <h2 class="section__heading">Assigning a task does not automatically transfer the mental load</h2>
         <div class="section__body">
-          <p>I delivered an interactive mid-fidelity mobile prototype supported by primary research, an affinity map, a persona, an experience map, user stories, task flows, solution sketches, and usability testing.</p>
-          <p>Instructor feedback highlighted the continuity between my research and design decisions, the consistency of the interface, and the effectiveness of the prototype's transitions and interactions.</p>
-          <p class="space-after">The project established a foundation for exploring task ownership as a mechanism for collaborative planning. However, its effectiveness in reducing the organizer's workload would require further real-world validation.</p>
+          <p>I delivered a revised mid-fidelity interactive Figma prototype backed by primary interviews, affinity mapping, experience mapping, task flows, and usability testing. Instructor feedback highlighted the continuity between my research and UI decisions, interface consistency, and clear prototype transitions.</p>
+          <p>My biggest takeaway is a critique of my own first solution: <strong>if the organizer still has to create every task, assign every owner, and follow up with everyone, the underlying coordination burden has not moved.</strong> My next iteration would finish the visual UI, build voluntary task claiming, acceptance, and reassignment, and test the app with real groups planning an actual trip—measuring whether work distributes more evenly and repeat follow-ups drop. Ultimately, I want Clara to help people spend less time managing their friends and more time looking forward to travelling with them.</p>
         </div>
       </div>
     </section>
 
-    <!-- ─── SECTION (Reflection) ──────────────────────────────── -->
-    <section class="section grid">
-      <div class="span-read">
-        <span class="eyebrow section__label">Reflection</span>
-        <div class="section__body">
-          <p>One of my key takeaways was that assigning a task does not necessarily transfer the mental load associated with it.</p>
-          <p>If the organizer still needs to create every task, assign every responsibility, and follow up with every group member, the underlying coordination problem remains.</p>
-          <p>My next step would be to develop the full visual interface and expand the prototype to include voluntary task ownership, assignment acceptance, and reassignment.</p>
-          <p>I would then conduct further usability testing with groups planning an actual trip, evaluating whether responsibilities become more evenly distributed and whether the experience reduces the need for repeated follow-ups.</p>
-          <p>Ultimately, I want Clara to help people spend less time managing their friends and more time looking forward to travelling with them.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ─── OTHER PROJECTS ────────────────────────────────────── -->
+    <!-- ─── OTHER PROJECTS ───────────────────────────────────── -->
     <nav class="others grid" aria-labelledby="othersLabel">
-      <span class="eyebrow others__label" id="othersLabel">Other Projects</span>
+      <h2 class="eyebrow others__label" id="othersLabel">Other Projects</h2>
       <ul class="others__list">
         <li>
-          <a class="others__card" href="can-simplan.html">
-            <div class="media"><img src="img/can-simplan-next.png" alt="" onerror="this.remove()"></div>
-            <span class="eyebrow others__name">CAN-SIMPLAN</span>
-          </a>
-        </li>
-        <li>
           <a class="others__card" href="uottawa.html">
-            <div class="media"><img src="img/uottawa-next.png" alt="" onerror="this.remove()"></div>
-            <span class="eyebrow others__name">uOttawa</span>
+            <div class="others__thumb">
+              <img src="img/uottawa-next.png" alt="">
+            </div>
+            <span class="others__name">uOttawa</span>
           </a>
         </li>
         <li>
-          <a class="others__card" href="https://jenniferyaya.github.io/aura-fact/">
-            <div class="media"><img src="img/aurafact-next.png" alt="" onerror="this.remove()"></div>
-            <span class="eyebrow others__name">Aurafact</span>
+          <a class="others__card" href="can-simplan.html">
+            <div class="others__thumb">
+              <img src="img/can-simplan-next.png" alt="">
+            </div>
+            <span class="others__name">CAN-SIMPLAN</span>
+          </a>
+        </li>
+        <li>
+          <a class="others__card" href="aurafact.html">
+            <div class="others__thumb">
+              <img src="img/aurafact-next.png" alt="">
+            </div>
+            <span class="others__name">Aurafact</span>
           </a>
         </li>
       </ul>
     </nav>
-
   </main>
 
-  <!-- ─── FOOTER ───────────────────────────────────────────── -->
-  <footer class="footer grid">
+  <footer class="footer grid" id="contact">
     <div class="footer__inner">
 
       <div class="footer__chat">
-        <span class="footer__chat-line">I'd love to chat!</span>
+        <span class="footer__chat-line">I’d love to chat.</span>
+        <p class="footer__chat-sub">If you’re hiring for an intermediate UX or product design role—or want to talk through any of this work—reach out directly.</p>
         <div class="footer__socials">
           <a class="footer__social" href="https://www.linkedin.com/in/jenniferyaya-falanga"
-             target="_blank" rel="noopener" aria-label="LinkedIn — Jennifer Yaya Falanga">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
-              </svg>
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Jennifer Yaya Falanga (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
           </a>
           <a class="footer__social" href="https://www.instagram.com/jenniyayafalanga/"
-             target="_blank" rel="noopener" aria-label="Instagram — Jennifer Yaya Falanga">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
-              </svg>
+             target="_blank" rel="noopener noreferrer" aria-label="Instagram — Jennifer Yaya Falanga (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
+            </svg>
           </a>
         </div>
       </div>
 
       <div class="footer__contact">
-        <h3>Contact</h3>
+        <h2 class="footer__heading">Contact</h2>
         <div class="footer__fields">
           <div>
             <span class="footer__field-label">Email</span>
             <span class="footer__field-value">
               <a href="mailto:yayafalanga@gmail.com">yayafalanga@gmail.com</a>
-              <button class="copy-btn" type="button" aria-label="Copy email address"
-                      onclick="navigator.clipboard.writeText('yayafalanga@gmail.com'); this.setAttribute('aria-label','Copied');">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <button class="copy-btn" type="button" data-copy-email="yayafalanga@gmail.com" aria-label="Copy email address">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                   <rect x="5" y="5" width="9" height="9" rx="1"/>
                   <path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/>
                 </svg>
+                <span data-copy-label>Copy</span>
               </button>
             </span>
+            <span class="sr-only" id="copyStatus" aria-live="polite"></span>
           </div>
           <div>
             <span class="footer__field-label">Resume</span>
-            <a class="footer__field-value" href="https://drive.google.com/file/d/1RpcT1iHkwst8W1ivjv8zWAUEW_JIQyfe/view?usp=drive_link" download>
-              Download resume &darr;
-            </a>
+            <span class="footer__field-value">
+              <a href="https://drive.google.com/file/d/1RpcT1iHkwst8W1ivjv8zWAUEW_JIQyfe/view?usp=drive_link">Download resume (PDF) &darr;</a>
+            </span>
           </div>
         </div>
       </div>
@@ -808,5 +309,6 @@
     </div>
   </footer>
 
+  <script src="site.js"></script>
 </body>
 </html>

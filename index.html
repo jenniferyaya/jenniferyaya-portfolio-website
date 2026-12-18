@@ -1,479 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jennifer Yaya Falanga — UX &amp; Product Designer</title>
-  <meta name="description" content="Jennifer Yaya Falanga is a UX designer in Ottawa with a background in graphic and multimedia design." />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jennifer Yaya Falanga — UX Designer</title>
+  <meta name="description" content="Portfolio of Jennifer Yaya Falanga, UX and product designer designing websites, apps, and reusable visual systems.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23121212%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23faf9f7%22%3EY%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preload" href="fonts/GT-Pressura-Mono-Text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/rwl3qku.css">
-
-  <style>
-    /* ══════════════════════════════════════════════
-       Yaya Falanga — Portfolio
-       Homepage redesign (v2)
-       Motion:
-         1. Logo snaps between large/small on scroll,
-            0.5s transition (easing set by --logo-ease)
-         2. About text is scroll-linked: moves up and
-            fades to 0 over the first
-            --about-fade-distance px of scrolling
-       ══════════════════════════════════════════════ */
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    /* ─── Self-hosted fonts ────────────────────────────────── */
-    /* @font-face is a top-level rule — it can't live inside :root.
-       The path is relative to this HTML file (styles are inline). */
-    @font-face {
-      font-family: "GT Pressura Mono";
-      src: url("fonts/GT-Pressura-Mono-Text.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    /* ─── Design Tokens ────────────────────────────────────── */
-    :root {
-      /* Colour */
-      --bg:        #faf9f7;
-      --ink:       #121212;
-      --highlight: #CAA3A3;   /* Decorative only — fails WCAG as text on --bg */
-      --muted:     #806767;   /* AA-safe secondary text on --bg, 5.14:1 */
-      --bone:      #FEFEFE;
-      --placeholder:#ebebeb;
-
-      /* Type */
-      --font-display: "area-extended", "Helvetica Neue", Arial, sans-serif;
-      --font-body:    "area-normal", "Helvetica Neue", Arial, sans-serif;
-      --font-mono:    "GT Pressura Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-      /* Grid — 12 col / 80px margins / 16px gutter */
-      --margin: 80px;
-      --gutter: 16px;
-
-      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-      /* ─── Header motion ─── */
-      --logo-lg: clamp(2.5rem, 5.6vw, 5.25rem);  /* expanded (top of page) */
-      --logo-sm: 1.75rem;                         /* condensed (scrolled)  */
-      --logo-lh: 1.1;
-      --header-pad-lg: 3.5rem;
-      --header-pad-sm: 1.5rem;
-      --logo-duration: 0.5s;
-      --logo-ease: ease-in;
-
-      /* ─── About motion ─── */
-      --about-travel: 170px;                      /* how far the text rises before it's gone */
-      --about-fade-distance: 180px;               /* scroll distance over which it rises + fades */
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    ::selection { background: var(--ink); color: var(--bone); }
-
-    /* ─── Grid scaffold ────────────────────────────────────── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--gutter);
-      padding-inline: var(--margin);
-    }
-    .span-content { grid-column: 2 / 12; }
-
-    /* ─── Shared text styles ───────────────────────────────── */
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .eyebrow--soft { color: var(--muted); }
-
-    /* ─── Header (fixed) ───────────────────────────────────── */
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      background: transparent;
-      padding-block: var(--header-pad-lg) 1rem;
-      transition: padding var(--logo-duration) var(--logo-ease);
-    }
-    .site-header__inner {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-    .site-header__logo {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: var(--logo-lg);
-      line-height: var(--logo-lh);
-      letter-spacing: 0.005em;
-      white-space: nowrap;
-      transition: font-size var(--logo-duration) var(--logo-ease);
-    }
-    .site-header__nav {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      transition: color var(--transition);
-    }
-    .site-header__nav:hover { color: var(--muted); }
-    .site-header__mlink { display: none; }
-
-    .site-header.is-condensed { padding-block: var(--header-pad-sm) var(--header-pad-sm); }
-    .site-header.is-condensed .site-header__logo { font-size: var(--logo-sm); }
-
-    /* ─── Intro / About ────────────────────────────────────── */
-    /* Top padding reserves the expanded header's height so the
-       fixed header never pushes content around when it shrinks. */
-    .intro {
-      padding-top: calc(var(--header-pad-lg) + 1rem + (var(--logo-lg) * var(--logo-lh)) + 1.5rem);
-    }
-    .intro__body {
-      grid-column: 2 / 8;
-      font-size: 1.0625rem;
-      will-change: transform, opacity;
-    }
-    .intro__body p + p { margin-top: 1.4rem; }
-
-    /* ─── Selected Work ────────────────────────────────────── */
-    .work { padding-top: 6rem; scroll-margin-top: 5rem; }
-    .work__label { grid-column: 2 / 12; margin-bottom: 2.5rem; }
-
-    .work__list {
-      grid-column: 2 / 12;
-      display: flex;
-      flex-direction: column;
-      gap: 5.5rem;
-    }
-
-    .card {
-      display: grid;
-      grid-template-columns: 5fr 3fr;   /* image ≈62.5% of content width (+25%) */
-      column-gap: var(--gutter);
-      align-items: end;
-    }
-    .card__media {
-      grid-column: 1;
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 5 / 3;
-      background: var(--placeholder);
-    }
-    .card__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .card:hover .card__media img { transform: scale(1.035); }
-
-    .card__text { grid-column: 2; padding-left: 1rem; }
-
-    .card__tags { display: block; margin-top: 1rem; font-size: 0.85rem; }
-
-    .card__title {
-      font-family: var(--font-display);
-      font-size: clamp(0.90rem, 2.1vw, 2.10rem);
-      font-weight: 400;
-      transition: color var(--transition);
-    }
-    .card:hover .card__title { color: var(--muted); }
-
-    .card__body {
-      font-size: 1.10rem;
-      line-height: 1.3;
-      max-width: 34ch;
-    }
-
-    /* ─── Other Projects ───────────────────────────────────── */
-    .other { padding-block: 7rem 10rem; }
-    .other__label { grid-column: 2 / 12; margin-bottom: 1.5rem; }
-    .other__list { grid-column: 2 / 12; list-style: none; }
-    .other__list li + li { margin-top: 0.6rem; }
-    .other__list a {
-      font-family: var(--font-body);
-      font-size: 1.5rem;
-      transition: color var(--transition);
-    }
-    .other__list a:hover { color: var(--muted); }
-    .other__meta {
-      margin-left: 0.5rem;
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      letter-spacing: 0.1em;
-
-      color: var(--muted);
-    }
-
-    /* ─── Footer (carried over unchanged) ──────────────────── */
-    .footer {
-      background: var(--placeholder);
-      color: var(--ink);
-      padding-block: 6.5rem 4.5rem;
-    }
-    .footer__inner {
-      grid-column: 2 / 12;                      /* same columns as page content */
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      column-gap: var(--gutter);
-      row-gap: 5rem;
-    }
-    .footer__chat { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: space-between; }
-    .footer__chat-line {
-      font-size: 0.875rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .footer__social { display: inline-flex; }
-    .footer__socials { display: flex; gap: 1rem; align-self: flex-start; }
-    .footer__social svg { width: 20px; height: 20px; }
-
-    .footer__contact { grid-column: 7 / 11; }
-    .footer__contact {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .footer h3 {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 700;
-      margin-bottom: 2.75rem;
-    }
-    .footer__fields { display: flex; gap: 3rem; flex-wrap: wrap; }
-    .footer__field-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.4rem;
-    }
-    .footer__field-value {
-      font-size: 0.9375rem;
-      font-weight: 400;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .footer a.footer__field-value:hover { opacity: 0.7; }
-    .footer a { transition: opacity var(--transition); }
-
-    .copy-btn {
-      background: none;
-      border: none;
-      color: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      padding: 0;
-      transition: opacity var(--transition);
-    }
-    .copy-btn:hover { opacity: 0.7; }
-    .copy-btn svg { width: 14px; height: 14px; }
-
-
-    /* ─── Focus visibility ─────────────────────────────────── */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
-    }
-
-    /* ─── Reduced motion ───────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-
-    /* ─── Responsive ───────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      :root { --margin: 48px; }
-      .span-content, .work__label, .work__list,
-      .other__label, .other__list { grid-column: 1 / 13; }
-      .intro__body { grid-column: 1 / 10; }
-      .footer__inner { grid-column: 1 / 13; grid-template-columns: repeat(12, 1fr); }
-      .footer__chat { grid-column: 1 / 6; }
-      .footer__contact { grid-column: 7 / 13; }
-    }
-
-    @media (max-width: 720px) {
-      /* Mobile header: Work · name · About, solid bar, no animation */
-      .site-header,
-      .site-header.is-condensed {
-        background: var(--bg);
-        padding-block: 1rem;
-        transition: none;
-      }
-      .site-header__inner {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: baseline;
-        gap: 0.75rem;
-      }
-      .site-header__logo,
-      .site-header.is-condensed .site-header__logo {
-        font-size: clamp(0.8125rem, 3.9vw, 1rem);  /* Area Extended runs wide — keeps it on one line on small phones */
-        line-height: 1.3;
-        white-space: nowrap;
-        text-align: center;
-        transition: none;
-      }
-      .site-header__nav { display: none; }
-      .site-header__mlink {
-        display: block;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-      }
-      .site-header__mlink--left  { justify-self: start; }
-      .site-header__mlink--right { justify-self: end; }
-      :root { --margin: 24px; }
-      body { font-size: 1.0625rem; }
-      .intro { padding-top: calc(2rem + 1.3rem + 3rem); }
-      .intro__body { grid-column: 1 / 13; }
-      .work { padding-top: 4rem; }
-      .work__list { gap: 3.5rem; }
-      .card { grid-template-columns: 1fr; }
-      .card__media, .card__text { grid-column: 1; }
-      .card__text { padding-left: 0; margin-top: 1.1rem; }
-      .card__body { font-size: 1.0625rem; }
-      .other { padding-block: 5rem 6rem; }
-      .footer__chat, .footer__contact { grid-column: 1 / 13; }
-      .footer__inner { row-gap: 3.5rem; }
-      .footer__socials { margin-top: 2rem; }
-      .footer h3 { margin-bottom: 1.5rem; }
-    }
-
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ─── HEADER ───────────────────────────────────────────── -->
-  <header class="site-header grid" id="siteHeader">
+  <header class="site-header site-header--home grid" id="siteHeader">
     <div class="site-header__inner span-content">
-      <a href="#work" class="site-header__mlink site-header__mlink--left">Work</a>
-      <a href="#top" class="site-header__logo" aria-label="Jennifer Yaya Falanga — back to top">Jennifer Yaya Falanga</a>
-      <a href="#work" class="site-header__nav">Projects</a>
-      <a href="#top" class="site-header__mlink site-header__mlink--right">About</a>
+      <h1 class="site-header__brand">
+        <a href="#top" class="site-header__logo" aria-label="Jennifer Yaya Falanga — back to top">Jennifer Yaya Falanga</a>
+      </h1>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" class="site-nav__link">Work</a>
+        <a href="#about" class="site-nav__link">About</a>
+        <a href="#contact" class="site-nav__link">Contact</a>
+      </nav>
     </div>
   </header>
 
+  <main id="main-content">
 
-  <!-- ─── INTRO / ABOUT ────────────────────────────────────── -->
-  <section class="intro grid" id="top">
-    <div class="intro__body" id="about">
-      <p>
-        I’m a UX designer with a background in graphic and multimedia design. I design websites and apps, drawing on typography, layout, and motion to help people find what they need and see what to do next.</p>
-      <p>Outside of design, I host The Table, a philosophy café exploring ideas, perspectives, and the questions that shape how we live.</p>
-      
-    </div>
-  </section>
+    <!-- ─── HERO / ABOVE-THE-FOLD POSITIONING ───────────────── -->
+    <section class="home-intro grid" id="top" aria-label="Introduction">
+      <div class="home-intro__body" id="aboutBody">
+        <span class="eyebrow home-intro__role">UX Designer</span>
+        <p>I’m a UX designer with 6 years of professional design practice across graphic, multimedia, and digital experience design. I design websites, apps and reusable visual systems that turn complex information into something people can find, understand and act on.</p>
+        <p>Currently based in Ottawa and open to remote or hybrid intermediate product design roles · English and French.</p>
+      </div>
+    </section>
 
+    <!-- ─── SELECTED WORK (3 PROOF-LED CARDS) ────────────────── -->
+    <section id="work" class="work grid" aria-labelledby="selectedWorkHeading">
+      <div class="section-bar">
+        <h2 class="section-bar__title" id="selectedWorkHeading">Selected Work</h2>
+        <span class="section-bar__count">03 Case Studies</span>
+      </div>
 
-  <!-- ─── SELECTED WORK ────────────────────────────────────── -->
-  <main id="work" class="work grid">
-    <span class="eyebrow work__label">Selected Work</span>
+      <div class="work__list">
 
-    <div class="work__list">
+        <a class="card" href="uottawa.html">
+          <div class="card__media">
+            <img src="img/uottawa-thumb.jpg" alt="Telfer School of Management MBA video styleframe for the University of Ottawa">
+          </div>
+          <div class="card__text">
+            <span class="eyebrow eyebrow--soft card__tags">Digital Experience · Design Systems · Accessibility · Bilingual</span>
+            <h3 class="card__title">University of Ottawa (uOttawa)</h3>
+            <p class="card__scope"><strong>Role &amp; Scope:</strong> Multimedia &amp; Motion Designer · Institutional digital learning, visual systems, and accessibility (English &amp; French).</p>
+            <p class="card__body">Built a reusable motion production system for a three-person team, led a four-person delivery for the French MBA program in three weeks, and introduced an AI-assisted narration workflow for the Faculty of Medicine (projected ~30% production time savings on applicable content).</p>
+            <span class="card__cta">View case study <span class="card__cta-arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
 
-      <a class="card" href="can-simplan.html">
-        <div class="card__media">
-          <img src="img/can-simplan-thumb.png" alt="CAN-SIMPLAN — civic AI planning tool interface" onerror="this.remove()">
-        </div>
-        <div class="card__text">
+        <a class="card" href="can-simplan.html">
+          <div class="card__media">
+            <img src="img/can-simplan-thumb.png" alt="CAN-SIMPLAN civic AI proposal review dashboard showing simulation flags and planner actions">
+          </div>
+          <div class="card__text">
+            <span class="eyebrow eyebrow--soft card__tags">Product Design · Civic AI · Information Architecture · Figma Prototype</span>
+            <h3 class="card__title">CAN-SIMPLAN</h3>
+            <p class="card__scope"><strong>Role &amp; Scope:</strong> Sole UX Designer on a 5-person team (3 engineers, 1 data scientist) · 4-day civic AI design sprint.</p>
+            <p class="card__body">Designed an interactive proposal-review interface that helps municipal planners interrogate AI simulation outputs, override flagged risks with documented rationale, and produce council-ready records. Selected as best project in our cohort.</p>
+            <span class="card__cta">View case study <span class="card__cta-arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
 
-          <h2 class="card__title">CAN-SIMPLAN</h2>
-          <p class="card__body">Designing an AI-assisted proposal review experience that helps municipal planners investigate risks, interpret simulation results, and document their decisions.</p>
-          <span class="eyebrow eyebrow--soft card__tags">UX Design · Civic Technology · AI</span>
-        </div>
-      </a>
+        <a class="card" href="clara-app.html">
+          <div class="card__media">
+            <img src="img/clara-thumb.png" alt="Clara mobile app screens showing shared group trip planning and visible task ownership">
+          </div>
+          <div class="card__text">
+            <span class="eyebrow eyebrow--soft card__tags">UX Research · Interaction Design · Usability Testing · Mobile App</span>
+            <h3 class="card__title">Clara App</h3>
+            <p class="card__scope"><strong>Role &amp; Scope:</strong> Solo UX Researcher &amp; Designer · 8-week research-to-prototype mobile project.</p>
+            <p class="card__body">Designed a collaborative trip-planning workspace aimed at making task ownership and group progress visible, moving from five user interviews through two rounds of usability testing to a revised mid-fidelity Figma prototype.</p>
+            <span class="card__cta">View case study <span class="card__cta-arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
 
-      <a class="card" href="clara-app.html">
-        <div class="card__media">
-          <img src="img/clara-thumb.png" alt="Clara — shared trip planning app with visible task ownership" onerror="this.remove()">
-        </div>
-        <div class="card__text">
-          <h2 class="card__title">Clara App</h2>
-          <p class="card__body">A collaborative travel planning app designed to distribute responsibilities and reduce the mental load of organizing group trips.</p>
-          <span class="eyebrow eyebrow--soft card__tags">UX Design · User Research · Mobile App</span>
-        </div>
-      </a>
+      </div>
+    </section>
 
-    </div>
+    <!-- ─── INDEPENDENT EXPLORATIONS ─────────────────────────── -->
+    <section class="other grid" aria-labelledby="explorationsLabel">
+      <div class="section-bar">
+        <h2 class="section-bar__title" id="explorationsLabel">Independent Explorations</h2>
+        <span class="section-bar__count">01 Project</span>
+      </div>
+      <div class="exploration">
+        <a class="exploration__link" href="aurafact.html">
+          <div class="exploration__main">
+            <h3 class="exploration__title">Aurafact — Environmental Sound Archive</h3>
+            <p class="exploration__body">A curatorial web archive and taxonomy for environmental field recordings, designed around audio-first playback and structured acoustic metadata. This is a personal project, and I collaborated with Claude Code on the coding.</p>
+          </div>
+          <div class="exploration__side">
+            <span class="eyebrow eyebrow--soft">Information Architecture · Taxonomy · Editorial UI</span>
+            <span class="exploration__cta">View project overview <span class="card__cta-arrow" aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── BACKGROUND & OUTSIDE DESIGN (ABOUT) ──────────────── -->
+    <section id="about" class="home-about grid" aria-labelledby="aboutHeading">
+      <div class="section-bar">
+        <h2 class="section-bar__title" id="aboutHeading">Background &amp; Outside Design</h2>
+      </div>
+      <div class="home-about__body">
+        <p>My path into product design started in graphic and multimedia design, where I learned to treat typography, layout, and motion as tools for clarity rather than decoration. Working inside a large bilingual university taught me to design for accessibility, cross-functional teams, and systems that other people have to maintain.</p>
+        <p>Outside of design, I host <em>The Table</em>, a philosophy café where people gather to examine ideas, perspectives, and the questions that shape how we live.</p>
+      </div>
+    </section>
+
   </main>
 
-
-  <!-- ─── OTHER PROJECTS ───────────────────────────────────── -->
-  <section class="other grid" aria-labelledby="otherLabel">
-    <span class="eyebrow other__label" id="otherLabel">Other Works</span>
-    <ul class="other__list">
-      <li><a href="uottawa.html">uOttawa</a><span class="other__meta">Digital Experience · Visual Systems · Motion Design</span></li>
-      <li><a href="https://jenniferyaya.github.io/aura-fact/">Aurafact</a><span class="other__meta">Brand Identity · Visual Design</span></li>
-    </ul>
-  </section>
-
-
-  <!-- ─── FOOTER ───────────────────────────────────────────── -->
-  <footer class="footer grid">
+  <footer class="footer grid" id="contact">
     <div class="footer__inner">
 
       <div class="footer__chat">
-        <span class="footer__chat-line">I'd love to chat!</span>
+        <span class="footer__chat-line">I’d love to chat.</span>
+        <p class="footer__chat-sub">If you’re hiring for an intermediate UX or product design role, or want to talk through any of this work, reach out directly.</p>
         <div class="footer__socials">
           <a class="footer__social" href="https://www.linkedin.com/in/jenniferyaya-falanga"
-             target="_blank" rel="noopener" aria-label="LinkedIn — Jennifer Yaya Falanga">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
-              </svg>
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Jennifer Yaya Falanga (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
           </a>
           <a class="footer__social" href="https://www.instagram.com/jenniyayafalanga/"
-             target="_blank" rel="noopener" aria-label="Instagram — Jennifer Yaya Falanga">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
-              </svg>
+             target="_blank" rel="noopener noreferrer" aria-label="Instagram — Jennifer Yaya Falanga (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
+            </svg>
           </a>
         </div>
       </div>
 
       <div class="footer__contact">
-        <h3>Contact</h3>
+        <h2 class="footer__heading">Contact</h2>
         <div class="footer__fields">
           <div>
             <span class="footer__field-label">Email</span>
             <span class="footer__field-value">
               <a href="mailto:yayafalanga@gmail.com">yayafalanga@gmail.com</a>
-              <button class="copy-btn" type="button" aria-label="Copy email address"
-                      onclick="navigator.clipboard.writeText('yayafalanga@gmail.com'); this.setAttribute('aria-label','Copied');">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <button class="copy-btn" type="button" data-copy-email="yayafalanga@gmail.com" aria-label="Copy email address">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                   <rect x="5" y="5" width="9" height="9" rx="1"/>
                   <path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/>
                 </svg>
+                <span data-copy-label>Copy</span>
               </button>
             </span>
+            <span class="sr-only" id="copyStatus" aria-live="polite"></span>
           </div>
           <div>
             <span class="footer__field-label">Resume</span>
-            <a class="footer__field-value" href="https://drive.google.com/file/d/1RpcT1iHkwst8W1ivjv8zWAUEW_JIQyfe/view?usp=drive_link" download>
-              Download resume &darr;
-            </a>
+            <span class="footer__field-value">
+              <a href="https://drive.google.com/file/d/1RpcT1iHkwst8W1ivjv8zWAUEW_JIQyfe/view?usp=sharing">Download resume (PDF) &darr;</a>
+            </span>
           </div>
         </div>
       </div>
@@ -481,70 +172,6 @@
     </div>
   </footer>
 
-
-
-  <script>
-  (() => {
-    const root    = document.documentElement;
-    const header  = document.getElementById('siteHeader');
-    const about   = document.getElementById('about');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mobile  = window.matchMedia('(max-width: 720px)');
-
-    /* 1 ── Logo: snap between states. Shrinks once you've scrolled a
-       little; grows back only when you're back at the very top. The
-       gap between the two thresholds stops it flickering. */
-    const SHRINK_AT = 24;
-    const GROW_AT   = 4;
-
-    /* 2 ── About: fade + rise, scroll-linked. Fully gone after
-       --about-fade-distance px of scrolling. */
-    let fadeEnd = 1;
-
-    function measure() {
-      const d = parseFloat(getComputedStyle(root).getPropertyValue('--about-fade-distance'));
-      fadeEnd = Math.max(1, d || 180);
-    }
-
-    let ticking = false;
-    function update() {
-      ticking = false;
-      const y = window.scrollY;
-
-      // Phones: no logo animation, about text scrolls normally
-      if (mobile.matches) {
-        header.classList.remove('is-condensed');
-        about.style.opacity = '';
-        about.style.transform = '';
-        return;
-      }
-
-      if (y > SHRINK_AT)    header.classList.add('is-condensed');
-      else if (y <= GROW_AT) header.classList.remove('is-condensed');
-
-      if (reduced.matches) {
-        about.style.opacity = '';
-        about.style.transform = '';
-        return;
-      }
-      const p = Math.min(Math.max(y / fadeEnd, 0), 1);
-      const travel = parseFloat(getComputedStyle(root).getPropertyValue('--about-travel')) || 0;
-      about.style.opacity   = (1 - p).toFixed(3);
-      about.style.transform = `translate3d(0, ${(-travel * p).toFixed(1)}px, 0)`;
-    }
-    function onScroll() {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }
-
-    measure();
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { measure(); update(); });
-    window.addEventListener('load',   () => { measure(); update(); });
-    if (document.fonts) document.fonts.ready.then(() => { measure(); update(); });
-
-  })();
-  </script>
-
+  <script src="site.js"></script>
 </body>
 </html>
